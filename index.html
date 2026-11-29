@@ -48,6 +48,7 @@
   .bet .k{display:block;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:22px}
   .grid h4{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .grid code{font:13px var(--mono);background:var(--bg);padding:1px 4px;border-radius:4px;word-break:break-word}
   .grid p,.grid ul{margin:0} .grid ul{padding-left:18px}
   .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
   .stat{flex:1 1 160px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
@@ -244,7 +245,8 @@
     </div>
     <div class="biz">
       <h4>If this were a business</h4>
-      <p>The same need exists beyond me: international students with a language requirement, and residents applying for Spanish nationality, which requires the DELE A2 exam.</p>    </div>
+      <p>The same need exists beyond me: international students with a language requirement, and residents applying for Spanish nationality, which requires the DELE A2 exam.</p>
+    </div>
   </article>
 
   <!-- CASE 4: EEAAO -->
@@ -253,16 +255,17 @@
       <div><div class="label">04 · Internal tool, built with Claude Code</div><h3>EEAAO (Everything Everywhere All At Once) System: one place for MBA prep and the job search</h3></div>
       <div class="meta">Nov 2026 · runs locally</div>
     </div>
-    <p class="bet"><span class="k">The bet</span>An MBA student’s scarce resource is attention, not information. Joining every source into one view that says what needs me next frees more time than any single better tool.</p>
+    <p class="bet"><span class="k">The bet</span>An AI assistant is only as good as the context it gets. Organising every course file so the right page is easy to find matters more than a smarter model. Companies trying to become AI-native face the same problem.</p>
     <div class="grid">
       <div><h4>Who it’s for</h4><p>An MBA student running two goals at once: preparing cases for class and running an internship search.</p></div>
       <div><h4>Why the alternatives fall short</h4><p>Blackboard, Outlook, Obsidian and Drive each work well alone, but none of them knows about the others. The switching cost lands on the student.</p></div>
       <div><h4>What I built</h4><ul>
+        <li>With Claude, I designed a naming and folder system: every file is dated, typed and filed by course and session (<code>2026-09-15 - Case - … [Prep].pdf</code>). A local search then finds the right passage across 270 files and 2,625 passages, offline.</li>
         <li>Starting from the IESE AI Club’s workshop starter, a local dashboard with four tabs: Home, Acads, Calendar, Jobs.</li>
         <li>Each upcoming case shows its status (downloaded, prepped, done, backed up), with one-click download of a class day’s materials.</li>
         <li>A Jobs tab as a light CRM: companies, contacts, coffee chats, applications.</li>
       </ul></div>
-      <div><h4>How I measured winning</h4><p>Shipping speed and use: 13 iterations in 16 days, each one fixing something that got in my way that week.</p></div>
+      <div><h4>How I measured winning</h4><p>Shipping speed and use: 13 iterations in 16 days, each one fixing something that got in my way that week. An audit found that 27% of files (scanned PDFs) were invisible to the AI. That was the real bottleneck, not the model.</p></div>
     </div>
     <div class="shots">
       <figure><button class="shot" aria-label="Enlarge: Acads overview"><img src="images/eeaao-acads.jpg" alt="EEAAO dashboard, Acads overview: prep status for the week and one-click download for the next class day" loading="lazy" width="1600" height="1000"></button><figcaption>Acads overview: what needs prep this week, and one click to get the next class day ready.</figcaption></figure>
@@ -271,11 +274,12 @@
     <div class="stats">
       <div class="stat"><b>13</b><span>shipped iterations in 16 days (9–24 Nov)</span></div>
 
-      <div class="stat"><b>4</b><span>sources joined: Blackboard, Outlook, Obsidian, Drive</span></div>
+      <div class="stat"><b>270 · 2,625</b><span>files · passages searchable on my laptop</span></div>
       <div class="stat"><b>0</b><span>data leaves my laptop</span></div>
     </div>
     <div class="decisions">
       <h4>Trade-offs</h4><p class="hint">Click to see what I gave up.</p>
+      <div class="dec"><button aria-expanded="false"><span class="tag">CONTEXT</span>Keep MBA and job search as separate worlds<span class="chev">›</span></button><div class="body"><div><p>Every task is labelled one or the other, so the AI loads only what it needs. Less noise means fewer wrong answers.</p><p class="gave">Gave up: one assistant that sees everything at once.</p></div></div></div>
       <div class="dec"><button aria-expanded="false"><span class="tag">PRIVACY</span>Local-only, read-only calendar sync<span class="chev">›</span></button><div class="body"><div><p>IESE turns calendar publishing off, so the tool reads my Outlook week without ever changing it, and keeps an offline copy.</p><p class="gave">Gave up: an app I could open from anywhere.</p></div></div></div>
       <div class="dec"><button aria-expanded="false"><span class="tag">COST</span>Separate the Download and Prep buttons<span class="chev">›</span></button><div class="body"><div><p>Downloading needs no AI. Splitting it from Prep means fetching files costs nothing and never waits behind a running job.</p><p class="gave">Gave up: the “one magic button” feel.</p></div></div></div>
       <div class="dec"><button aria-expanded="false"><span class="tag">TRUST</span>“Ask means ask”<span class="chev">›</span></button><div class="body"><div><p>A question gets an answer and options, never an action. With an agent that can write and delete files, predictability beat speed.</p><p class="gave">Gave up: some speed, since I confirm before anything changes.</p></div></div></div>
