@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growing international remittance by picking who to target · Lorenzo Moreno</title>
+<meta name="description" content="GCash wanted Filipinos abroad, who already send money home through other channels, to use its remittance product, without losing the users it already had.">
+<meta property="og:title" content="Growing international remittance by picking who to target · Lorenzo Moreno">
+<meta property="og:description" content="Deep dive: context, goal, my role, how I did it, and the result.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6b45'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="./" style="color:var(--ink)">Lorenzo Moreno</a>
+  <span class="links" style="display:flex;gap:20px">
+    <a href="./#work">Work</a><a href="./#experience">Experience</a><a href="./#skills">Skills</a><a href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a><a href="./#contact">Contact</a>
+  </span>
+</div></nav>
+<main class="wrap deep">
+  <a class="crumb" href="./#work">← All four product bets</a>
+  <header class="deep-head">
+    <div class="label">01 · Fintech · GCash (Mynt)</div>
+    <h1>Growing international remittance by picking who to target</h1>
+    <div class="meta">2024–2026 · Manila · Assistant Manager, Marketing Analytics</div>
+    <div class="tldr"><div><h4>Context</h4><p>GCash wanted Filipinos abroad, who already send money home through other channels, to use its remittance product, without losing the users it already had.</p></div><div><h4>What I did</h4><p>Built the customer profiles, wrote the SQL, presented them to the marketing teams, and kept the campaign dashboard live until the campaigns ended.</p></div><div><h4>Result</h4><p>+6% average month-on-month growth in remittance users over about 5 months.</p></div></div>
+    <div class="stats"><div class="stat"><b>+6%</b><span>average MoM growth in users, ~5 months</span></div><div class="stat"><b>4</b><span>countries, 3 campaigns monitored</span></div><div class="stat"><b>−81%</b><span>reporting time (1.5 hrs → 17 min)</span></div></div>
+  </header>
+  <section class="chapter"><h2>Context</h2><div class="body"><p>GCash is the Philippines’ largest fintech platform, with 80M+ users. International remittance was a market-entry push: the customers already existed, sending money home from abroad, but many did it through other channels.</p><p>The Growth Marketing team for International Remittance came to me in Marketing Analytics. They needed to know who to target, and why those people weren’t using GCash yet.</p></div></section>
+  <section class="chapter"><h2>Goal</h2><div class="body"><p>Grow remittance users month on month by aiming each campaign at the right people in each corridor (Saudi Arabia, the USA, Canada and Kuwait), while keeping the product’s recurring users. The alternative, one broad campaign for everyone, spends the same on every customer whatever their situation.</p></div></section>
+  <section class="chapter"><h2>My role</h2><div class="body"><div class="who">
+      <div class="me"><h4>I did</h4><ul><li>Defined the customer profiles</li><li>Wrote the SQL behind them</li><li>Presented them to the marketing teams</li><li>Built the campaign dashboard, kept improving it, and kept it live until the campaigns ended</li></ul></div>
+      <div><h4>Marketing did</h4><ul><li>Designed and ran the campaigns</li><li>Put people on the ground to help target users set up in person</li></ul></div>
+      <div><h4>With McKinsey</h4><ul><li>I supported their acquisition work by monitoring 3 campaigns across 4 countries</li></ul></div>
+    </div></div></section>
+  <section class="chapter"><h2>How I did it</h2><div class="body"><ol class="steps">
+      <li><b>Find where they are.</b>Registered mobile numbers showed which country each user was in, so every profile was tied to a corridor.</li>
+      <li><b>Read their history.</b>App behaviour showed who had used GCash before and how, separating newcomers from users with prior experience.</li>
+      <li><b>Map the drop-offs.</b>Where users stopped while registering or first using the product showed the barriers to using it fully.</li>
+      <li><b>Turn it into profiles and messages.</b>I presented the profiles to the marketing teams, and the campaign messages were adjusted to each barrier.</li>
+      <li><b>Keep score, live.</b>One dashboard by campaign and corridor, updated until the campaigns ended. Automating it with Python and SQL cut each update from 1.5 hours to 17 minutes.</li>
+    </ol>    <div class="anim" data-anim="seg" role="img" aria-label="Animation: one undivided crowd of remittance users sorts into four corridor segments, Saudi Arabia, USA, Canada and Kuwait, each with its own campaign">
+      <div class="anim-head"><span class="meta anim-state" data-before="Before: one campaign for every remittance user" data-after="After: a profile and a campaign per corridor">Before: one campaign for every remittance user</span><button class="replay" aria-label="Replay the segmentation animation">↻ Replay</button></div>
+      <div class="stage" aria-hidden="true"></div>
+      <p class="anim-note">Illustrative: dots are not real user counts.</p>
+    </div>
+</div></section>
+  <section class="chapter"><h2>Result</h2><div class="body"><p><b>+6% average month-on-month growth in remittance users over about 5 months.</b> The campaigns helped target users set up in person, so the new users trace back to them.</p><p>I argued for a UX change to remove one of the barriers the drop-off data showed. The team made only a small change and put its effort into in-person help.</p></div></section>
+  <section class="chapter"><h2>Trade-offs</h2><div class="body">    <div class="decisions">
+      <p class="hint">Click to see what I gave up.</p>
+      <div class="dec"><button aria-expanded="false"><span class="tag">FOCUS</span>Targeted segments over broad reach<span class="chev">›</span></button><div class="body"><div><p>Campaigns went to profiled customers in each corridor rather than to everyone.</p><p class="gave">Gave up: the raw reach of a single broad campaign.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">ARGUED</span>I pushed for a UX fix; the team chose in-person help<span class="chev">›</span></button><div class="body"><div><p>The drop-off data pointed at barriers inside the app. I argued for a UX change. The team made only a small one and put its effort into helping users set up in person.</p><p class="gave">Outcome: a minimal UX change; the growth came from in-person help.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">SPEED</span>Automate the reporting before adding more analysis<span class="chev">›</span></button><div class="body"><div><p>With 6 products and 8 dashboards on one analyst, freeing time came first. Cutting the dashboard update from 1.5 hrs to 17 min paid for everything after it.</p><p class="gave">Gave up: new analyses in the weeks spent building the automation.</p></div></div></div>
+    </div>
+</div></section>
+  <div class="pager"><span></span><a href="zalora.html">Zalora →</a></div>
+</main>
+<footer><div class="wrap">
+  Lorenzo Moreno · Barcelona · 2026 ·
+  <a href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a>
+</div></footer>
+
+<script src="site.js"></script>
+</body>
+</html>

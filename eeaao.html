@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEAAO System: context engineering for MBA case prep · Lorenzo Moreno</title>
+<meta name="description" content="An AI assistant is only as good as the context it gets. My course files were spread across Blackboard, Outlook, Drive and Obsidian.">
+<meta property="og:title" content="EEAAO System: context engineering for MBA case prep · Lorenzo Moreno">
+<meta property="og:description" content="Deep dive: context, goal, my role, how I did it, and the result.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6b45'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="./" style="color:var(--ink)">Lorenzo Moreno</a>
+  <span class="links" style="display:flex;gap:20px">
+    <a href="./#work">Work</a><a href="./#experience">Experience</a><a href="./#skills">Skills</a><a href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a><a href="./#contact">Contact</a>
+  </span>
+</div></nav>
+<div class="lightbox" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+<main class="wrap deep">
+  <a class="crumb" href="./#work">← All four product bets</a>
+  <header class="deep-head">
+    <div class="label">04 · Internal tool, built with Claude Code</div>
+    <h1>EEAAO System: context engineering for MBA case prep</h1>
+    <div class="meta">Nov 2026 · runs locally · Everything Everywhere All At Once</div>
+    <div class="tldr"><div><h4>Context</h4><p>An AI assistant is only as good as the context it gets. My course files were spread across Blackboard, Outlook, Drive and Obsidian.</p></div><div><h4>What I did</h4><p>Designed, with Claude, a naming and folder system and a workflow that gives the AI only the pages a case needs, plus what I learned in other classes.</p></div><div><h4>Result</h4><p>270 files and 2,625 passages searchable offline, 13 iterations in 16 days, and an audit that found 27% of files were invisible to the AI.</p></div></div>
+    <div class="stats"><div class="stat"><b>270 · 2,625</b><span>files · passages searchable on my laptop</span></div><div class="stat"><b>27%</b><span>of files invisible to the AI, found by audit</span></div><div class="stat"><b>0</b><span>data leaves my laptop</span></div></div>
+  </header>
+  <section class="chapter"><h2>Context</h2><div class="body"><p>An MBA runs two goals at once: preparing cases for class and running an internship search. Blackboard, Outlook, Obsidian and Drive each work well alone, but none of them knows about the others. The switching cost lands on the student.</p><p>Adding an AI assistant doesn’t fix that by itself. A model can only reason about what is in its context window, and that window is limited. Give it everything and the right page gets lost; give it the wrong pages and it answers confidently from them.</p></div></section>
+  <section class="chapter"><h2>Goal</h2><div class="body"><p>When I prep a case, the AI should see the right pages, and only those: this session’s case and prep questions, the course syllabus, and what I learned in related classes. Getting the context right matters more than using a smarter model.</p></div></section>
+  <section class="chapter"><h2>My role</h2><div class="body"><div class="who">
+      <div class="me"><h4>I did</h4><ul><li>Designed the naming and folder system, with Claude</li><li>Wrote the rules the AI works by, such as “MBA or Job Search first” and “ask means ask”</li><li>Shipped 13 iterations of the dashboard</li><li>Ran the audit of what the AI could and couldn’t read</li></ul></div>
+      <div><h4>IESE AI Club</h4><ul><li>The workshop starter: the first dashboard and the local search I built on</li></ul></div>
+      <div><h4>Claude Code</h4><ul><li>Wrote the code with me</li><li>Runs the prep and filing skills</li></ul></div>
+    </div></div></section>
+  <section class="chapter"><h2>How it works</h2><div class="body"><p>The workflow for one case. Step 4 is the context engineering: deciding what goes into the AI’s limited window.</p>
+    <ol class="flow" aria-label="EEAAO workflow in six steps">
+      <li><b>1 · Collect</b>Each session’s files and the class schedule come from Blackboard; my week comes from Outlook.</li>
+      <li><b>2 · File</b>Every file is dated, typed and filed by course and session: <code>2026-09-15 - Case - … [Prep].pdf</code></li>
+      <li><b>3 · Index</b>A local search covers 270 files and 2,625 passages. Nothing leaves the laptop.</li>
+      <li class="ctx"><b>4 · Select the context</b>The task is labelled MBA or Job Search first. Then only this session’s case, its prep questions and related notes go to the AI.</li>
+      <li><b>5 · Prep</b>The AI drafts notes with page references and the evidence on both sides. My own positions are left blank for me to write.</li>
+      <li><b>6 · Learn back</b>After class, my notes are checked against the case and written into course guides and one-page summaries.</li>
+    </ol>
+    <p class="loop"><b>↺ The loop:</b> what I learn in step 6 goes back into the context for the next case. When I prep a case in one course, lessons from another can come in, for example a finance concept that matters in a strategy case.</p>
+    <h3>What goes into the window for one case</h3>
+    <div class="inout">
+      <div class="in"><h4>In</h4><ul><li>This session’s case and readings</li><li>The prep questions, word for word from the syllabus</li><li>My notes and course guides on related topics</li></ul></div>
+      <div class="out"><h4>Left out</h4><ul><li>The other 260+ course files</li><li>Everything from the job search</li><li>Raw files from other courses, unless the search finds a link</li></ul></div>
+    </div>
+    <h3>Four principles I took from it</h3>
+    <ul class="principles">
+      <li><b>Right context, not more context.</b>A limited window filled with noise gives worse answers than a small, relevant one.</li>
+      <li><b>Structure does half the retrieval.</b>A good file name and folder find the right page before any search runs.</li>
+      <li><b>Separate worlds.</b>MBA and job search never share a context, so neither leaks into the other.</li>
+      <li><b>Audit what the AI can’t see.</b>27% of files were scanned PDFs with no text. That was the real bottleneck, not the model.</li>
+    </ul>    <div class="shots">
+      <figure><button class="shot" aria-label="Enlarge: Acads overview"><img src="images/eeaao-acads.jpg" alt="EEAAO dashboard, Acads overview: prep status for the week and one-click download for the next class day" loading="lazy" width="1600" height="1000"></button><figcaption>Acads overview: what needs prep this week, and one click to get the next class day ready.</figcaption></figure>
+      <figure><button class="shot" aria-label="Enlarge: case list"><img src="images/eeaao-cases.jpg" alt="EEAAO dashboard, case list with status pills: created, prepped, PDF, done" loading="lazy" width="1600" height="1000"></button><figcaption>Every case with its status pills, filtered by course.</figcaption></figure>
+    </div>
+</div></section>
+  <section class="chapter"><h2>Result</h2><div class="body"><ul><li><b>270 files and 2,625 passages</b> searchable on my laptop, offline.</li><li><b>13 shipped iterations in 16 days</b> (9–24 Nov), each fixing something that got in my way that week.</li><li><b>27% of files were invisible to the AI</b>, found by audit, which tells me where to improve next.</li></ul><p><b>Why it matters beyond my MBA:</b> companies trying to become AI-native face the same problem at scale. Their data sits in many tools, named inconsistently, with documents the AI can’t read. Organising it is the first step, before choosing a model.</p></div></section>
+  <section class="chapter"><h2>Trade-offs</h2><div class="body">    <div class="decisions">
+      <p class="hint">Click to see what I gave up.</p>
+      <div class="dec"><button aria-expanded="false"><span class="tag">CONTEXT</span>Keep MBA and job search as separate worlds<span class="chev">›</span></button><div class="body"><div><p>Every task is labelled one or the other, so the AI loads only what it needs. Less noise means fewer wrong answers.</p><p class="gave">Gave up: one assistant that sees everything at once.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">PRIVACY</span>Local-only, read-only calendar sync<span class="chev">›</span></button><div class="body"><div><p>IESE turns calendar publishing off, so the tool reads my Outlook week without ever changing it, and keeps an offline copy.</p><p class="gave">Gave up: an app I could open from anywhere.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">COST</span>Separate the Download and Prep buttons<span class="chev">›</span></button><div class="body"><div><p>Downloading needs no AI. Splitting it from Prep means fetching files costs nothing and never waits behind a running job.</p><p class="gave">Gave up: the “one magic button” feel.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">TRUST</span>“Ask means ask”<span class="chev">›</span></button><div class="body"><div><p>A question gets an answer and options, never an action. With an agent that can write and delete files, predictability beat speed.</p><p class="gave">Gave up: some speed, since I confirm before anything changes.</p></div></div></div>
+    </div>
+</div></section>
+  <div class="pager"><a href="voy-tirando.html">← Voy Tirando</a><a href="./#contact">Get in touch →</a></div>
+</main>
+<footer><div class="wrap">
+  Lorenzo Moreno · Barcelona · 2026 ·
+  <a href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a>
+</div></footer>
+
+<script src="site.js"></script>
+</body>
+</html>
