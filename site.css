@@ -183,3 +183,25 @@
   .book .btn{display:block;text-align:center;margin:0 0 10px}
   @media (max-width:720px){.contact,.contact .row2{grid-template-columns:1fr}}
   .contact:has(.book[hidden]){grid-template-columns:minmax(0,640px)}
+
+  /* ---- page-to-page slide (browsers without support just change page) ---- */
+  @media (prefers-reduced-motion:no-preference){
+    @view-transition{navigation:auto}
+    ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.65,0,.35,1);animation-fill-mode:both}
+    ::view-transition-old(root){animation-name:slide-out-left}
+    ::view-transition-new(root){animation-name:slide-in-right}
+    html:active-view-transition-type(back)::view-transition-old(root){animation-name:slide-out-right}
+    html:active-view-transition-type(back)::view-transition-new(root){animation-name:slide-in-left}
+  }
+  @keyframes slide-out-left{to{transform:translateX(-35%);opacity:0}}
+  @keyframes slide-in-right{from{transform:translateX(35%);opacity:0}}
+  @keyframes slide-out-right{to{transform:translateX(35%);opacity:0}}
+  @keyframes slide-in-left{from{transform:translateX(-35%);opacity:0}}
+
+  /* ---- deep-dive button hover ---- */
+  .btn{transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+  .deep-link .arr{display:inline-block;transition:transform .2s}
+  .deep-link:hover,.deep-link:focus-visible{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(31,107,69,.28);transform:translateY(-2px)}
+  .deep-link:hover .arr,.deep-link:focus-visible .arr{transform:translateX(5px)}
+  .pager a{transition:color .2s}
+  .pager a:hover{color:var(--ink)}

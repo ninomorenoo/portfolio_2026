@@ -110,3 +110,12 @@
     }catch(err){ st.className='form-status err'; st.textContent='Something went wrong. Please try again, or reach me on LinkedIn.'; }
     btn.disabled=false;
   }); }
+  // Slide direction: forward when going deeper (home → GCash → … → EEAAO), back when returning.
+  addEventListener('pagereveal',e=>{
+    if(!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+    const order=u=>{const p=new URL(u).pathname.replace(/\.html$/,'').replace(/\/$/,'').split('/').pop().replace(/^index$/,'');
+      return ['','index','gcash','zalora','voy-tirando','eeaao'].indexOf(p)};
+    const back=order(navigation.activation.entry.url)<order(navigation.activation.from.url)
+      || navigation.activation.navigationType==='traverse' && order(navigation.activation.entry.url)===0;
+    e.viewTransition.types.add(back?'back':'forward');
+  });
