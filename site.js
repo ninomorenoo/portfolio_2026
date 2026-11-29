@@ -89,13 +89,12 @@
   const CONTACT={
     form:'',            // https://docs.google.com/forms/d/e/<ID>/formResponse
     fields:{name:'',email:'',company:'',reason:'',message:''}, // entry.123456789 ids
-    book15:'',          // Google Calendar booking page, 15 min
-    book30:''           // Google Calendar booking page, 30 min
+    bookCall:'https://calendar.app.google/j3LNXwZDibELkj6bA' // Google Calendar booking page
   };
   document.querySelectorAll('[data-book]').forEach(b=>{
     const u=CONTACT['book'+b.dataset.book]; if(u){b.href=u;} else {b.hidden=true;}
   });
-  const book=document.querySelector('.book'); if(book && !CONTACT.book15 && !CONTACT.book30) book.hidden=true;
+  const book=document.querySelector('.book'); if(book && !CONTACT.bookCall) book.hidden=true;
   const cf=document.getElementById('contact-form');
   if(cf){ cf.addEventListener('submit',async e=>{
     e.preventDefault();
