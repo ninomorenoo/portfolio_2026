@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lorenzo Moreno · Product strategy, fintech</title>
 <meta name="description" content="Lorenzo Moreno, IESE MBA 2028. A fintech operator who turns customer data into product bets, and builds the tools himself.">
+<meta property="og:title" content="Lorenzo Moreno · Product strategy, fintech">
+<meta property="og:description" content="Four product bets: who they were for, what I said no to, and what happened.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6b45'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#f6f4ee; --card:#fffdf8; --ink:#1c1f1d; --muted:#5d6560; --line:#dcd8cc;
@@ -40,7 +44,9 @@
   .case-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
   .case h3{font-size:24px;margin:6px 0 4px}
   .meta{font:13px/1.4 var(--mono);color:var(--muted)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px}
+  .bet{margin:20px 0 0;padding:16px 18px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:18px;line-height:1.5}
+  .bet .k{display:block;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:22px}
   .grid h4{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
   .grid p,.grid ul{margin:0} .grid ul{padding-left:18px}
   .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
@@ -65,14 +71,25 @@
   .dec .body > div{overflow:hidden}
   .dec .body p{margin:0;padding:0 16px 14px 16px;font-size:15.5px}
   .dec .body .gave{color:var(--warn)}
+  .biz{margin-top:24px;border:1px dashed var(--accent);border-radius:10px;padding:16px 18px}
+  .biz h4{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  .biz p{margin:0 0 8px} .biz ul{margin:0;padding-left:18px}
   .xp{display:grid;grid-template-columns:150px 1fr;gap:6px 22px;margin:0}
   .xp dt{font:13px/1.6 var(--mono);color:var(--muted);padding-top:3px}
   .xp dd{margin:0 0 20px}
   .xp dd b{display:block}
   .xp dd span{color:var(--muted);font-size:15.5px}
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill-col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .skill-col h3{font-size:17px;margin:0 0 12px}
+  .skill-col ul{list-style:none;margin:0;padding:0}
+  .skill-col li{padding:8px 0;border-top:1px solid var(--line);font-size:15.5px}
+  .skill-col li:first-child{border-top:0}
+  .skill-col li small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4}
   footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal{opacity:.001;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
   .reveal.in{opacity:1;transform:none}
+  @media (max-width:820px){ .skills{grid-template-columns:1fr} }
   @media (max-width:720px){
     .grid{grid-template-columns:1fr}
     .case{padding:22px}
@@ -90,7 +107,7 @@
 <nav><div class="wrap">
   <span class="me">Lorenzo Moreno</span>
   <span class="links" style="display:flex;gap:20px">
-    <a href="#work">Work</a><a href="#experience">Experience</a><a href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a>
   </span>
 </div></nav>
 
@@ -99,32 +116,94 @@
   <h1>I turn customer data into product bets, and build the tools myself.<span class="cursor" aria-hidden="true">&nbsp;</span></h1>
   <p class="lede">Five years inside two of Southeast Asia’s biggest consumer platforms: GCash (80M+ users) and Zalora. I’m doing the MBA in Barcelona to move from informing the product decision to owning it.</p>
   <ul class="chips" aria-label="Strengths">
-    <li>Problem framing</li><li>Prioritisation &amp; trade-offs</li><li>Customer segmentation</li><li>SQL · Python</li><li>Building with AI</li>
+    <li>Choosing who to serve</li><li>Prioritisation &amp; trade-offs</li><li>Metrics that define winning</li><li>SQL · Python</li><li>Building with AI</li>
   </ul>
   <div class="cta">
-    <a class="btn primary" href="#work">See three product decisions</a>
+    <a class="btn primary" href="#work">See four product bets</a>
     <a class="btn ghost" href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </div></header>
 
 <section id="work"><div class="wrap">
   <div class="label">Selected work</div>
-  <h2>Three problems, and the trade-offs I made</h2>
-  <p class="sub">For each one: the real problem, what I built or changed, the decisions behind it (open them to see what I gave up), and what happened.</p>
+  <h2>Four bets: who they were for, and what I said no to</h2>
+  <p class="sub">Two from work in fintech and e-commerce, two products I built myself this year. Each one starts with the bet, then who it served, why the obvious alternative fell short, how I measured winning, and the trade-offs (click to see what I gave up).</p>
 
-  <!-- CASE 1 -->
+  <!-- CASE 1: GCASH -->
   <article class="case reveal">
     <div class="case-head">
-      <div><div class="label">01 · Personal product, built with Claude</div><h3>Voy Tirando: passing a Spanish oral exam in 5 weeks</h3></div>
+      <div><div class="label">01 · Fintech · GCash (Mynt)</div><h3>Growing international remittance by picking who to target</h3></div>
+      <div class="meta">2024–2026 · Manila</div>
+    </div>
+    <p class="bet"><span class="k">The bet</span>Remittance users abroad are not one market. Profiling who they are in each corridor, and targeting campaigns at them, grows users faster than one message for everyone.</p>
+    <div class="grid">
+      <div><h4>Who it’s for</h4><p>Filipinos abroad sending money home through GCash, across four corridors: Saudi Arabia, the USA, Canada and Kuwait.</p></div>
+      <div><h4>Why the alternative falls short</h4><p>Broad acquisition campaigns spend the same on every customer, whatever their corridor or behaviour.</p></div>
+      <div><h4>What I did</h4><ul>
+        <li>Guided targeted customer profiling for the remittance marketing campaigns.</li>
+        <li>Supported McKinsey on acquisition campaigns, monitoring 3 campaigns across 4 countries.</li>
+        <li>As sole analyst for 6 products, advised 13 stakeholders across 3 teams.</li>
+      </ul></div>
+      <div><h4>How I measured winning</h4><p>Month-on-month growth in remittance users, tracked by campaign and corridor. I automated the international marketing dashboard with Python and SQL to track it.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>+6%</b><span>average MoM growth in users</span></div>
+      <div class="stat"><b>4</b><span>countries, 3 campaigns monitored</span></div>
+      <div class="stat"><b>−81%</b><span>reporting time (1.5 hrs → 17 min)</span></div>
+    </div>
+    <div class="decisions">
+      <h4>Trade-offs</h4><p class="hint">Click to see what I gave up.</p>
+      <div class="dec"><button aria-expanded="false"><span class="tag">FOCUS</span>Targeted segments over broad reach<span class="chev">›</span></button><div class="body"><div><p>Campaigns went to profiled customers in each corridor rather than to everyone.</p><p class="gave">Gave up: the raw reach of a single broad campaign.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">SPEED</span>Automate the reporting before adding more analysis<span class="chev">›</span></button><div class="body"><div><p>With 6 products and 8 dashboards on one analyst, freeing time came first. Cutting the dashboard update from 1.5 hrs to 17 min paid for everything after it.</p><p class="gave">Gave up: new analyses in the weeks spent building the automation.</p></div></div></div>
+    </div>
+  </article>
+
+  <!-- CASE 2: ZALORA -->
+  <article class="case reveal">
+    <div class="case-head">
+      <div><div class="label">02 · E-commerce · Zalora (Global Fashion Group)</div><h3>Fixing the few things that hurt customers most</h3></div>
+      <div class="meta">2021–2024 · Manila</div>
+    </div>
+    <p class="bet"><span class="k">The bet</span>Customers don’t need everything fixed. Find the few pain points that drive most of the frustration, fix those, and point growth effort at the customers and seasons where it pays.</p>
+    <div class="grid">
+      <div><h4>Who it’s for</h4><p>Online fashion shoppers in the Philippines: customers returning items, and the segments that marketing could reach better.</p></div>
+      <div><h4>Why the alternative falls short</h4><p>The evidence sat in 400+ free-text complaints nobody had read as a whole. Reading them by hand, or guessing, spreads effort across everything.</p></div>
+      <div><h4>What I did</h4><ul>
+        <li>Ran an ML sentiment analysis of 400+ complaints, found the top 3 pain points in returns, then led and carried out a CX strategy.</li>
+        <li>Built 6 customer segmentations for targeted campaigns.</li>
+        <li>Co-developed a traffic strategy built on data-driven product mixes for the low season.</li>
+        <li>Revenue and macro analyses for the CEO, shaping quarterly strategy.</li>
+      </ul></div>
+      <div><h4>How I measured winning</h4><p>NPS for the returns experience; click-through and conversion for each segment; year-on-year traffic in the low season.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>7.5 → 8.1</b><span>NPS after the CX strategy</span></div>
+      <div class="stat"><b>+23% / +12%</b><span>CTR / conversion from segmentation</span></div>
+      <div class="stat"><b>+20%</b><span>YoY traffic in low season</span></div>
+    </div>
+    <div class="decisions">
+      <h4>Trade-offs</h4><p class="hint">Click to see what I gave up.</p>
+      <div class="dec"><button aria-expanded="false"><span class="tag">FOCUS</span>Top 3 pain points only<span class="chev">›</span></button><div class="body"><div><p>Out of 400+ complaints, the strategy targeted the three that mattered most in returns.</p><p class="gave">Gave up: fixing the long tail of smaller complaints.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">TIMING</span>Win the low season with the product mix<span class="chev">›</span></button><div class="body"><div><p>Instead of waiting for peak sales, we used data on which products drew traffic to lift the quiet months.</p><p class="gave">Gave up: putting that effort into peak-season campaigns.</p></div></div></div>
+    </div>
+  </article>
+
+  <!-- CASE 3: VOY TIRANDO -->
+  <article class="case reveal">
+    <div class="case-head">
+      <div><div class="label">03 · Personal product, built with Claude</div><h3>Voy Tirando: passing a Spanish oral exam in 5 weeks</h3></div>
       <div class="meta">Oct–Nov 2026 · Barcelona</div>
     </div>
+    <p class="bet"><span class="k">The bet</span>A learner with a fixed exam date doesn’t need “more Spanish.” They need to speak the exam format, using material built from their own mistakes and their own life.</p>
     <div class="grid">
-      <div><h4>The problem</h4><p>At A1–A2 level I had about 5 weeks to pass a CEFR A2 business-Spanish oral exam, worth 80% of the grade. Generic apps teach textbook Spanish. I needed spoken, colloquial Spain Spanish and the exam format: 30–60 second answers that use several tenses and connectors.</p></div>
+      <div><h4>Who it’s for</h4><p>An A1–A2 learner (me) with about 5 weeks to pass a CEFR A2 business-Spanish oral exam, worth 80% of the grade.</p></div>
+      <div><h4>Why the alternatives fall short</h4><p>Generic apps teach textbook Spanish and drill words. The exam needs spoken, colloquial Spain Spanish in 30–60 second answers that use several tenses and connectors.</p></div>
       <div><h4>What I built</h4><ul>
         <li>A voice tutor run by a written rulebook: a Leitner spaced-repetition deck (5 boxes, 1→16-day intervals) and rotating role-plays.</li>
-        <li>A web app with a shared database. Phrases I capture mid-conversation (“Añade: …”) go into an inbox. An Examen tab holds 28 exam cards and 12 likely questions.</li>
-        <li>An exam-simulation mode for the final 2 weeks that corrects in a fixed priority: tense, then <i>gustar</i> agreement, then connectors.</li>
+        <li>A web app with a shared database: phrases captured mid-conversation go to an inbox; an Examen tab holds 28 exam cards and 12 likely questions.</li>
+        <li>An exam-simulation mode for the last 2 weeks.</li>
       </ul></div>
+      <div><h4>How I measured winning</h4><p>Leading metric: first-try accuracy on exam vocabulary. Lagging metric: the oral exam result on 30 Nov.</p></div>
     </div>
     <div class="bars" role="img" aria-label="First-try accuracy on exam vocabulary rose from 10% to 44% in 3 weeks">
       <div class="meta" style="margin-bottom:6px">First-try accuracy on exam vocabulary</div>
@@ -137,28 +216,35 @@
       <div class="stat"><b>30 Nov</b><span>oral exam, the real test</span></div>
     </div>
     <div class="decisions">
-      <h4>Key decisions</h4><p class="hint">Click each one to see what I gave up.</p>
+      <h4>Trade-offs</h4><p class="hint">Click to see what I gave up.</p>
       <div class="dec"><button aria-expanded="false"><span class="tag">BET</span>Spaced repetition over a fixed curriculum<span class="chev">›</span></button><div class="body"><div><p>The content comes from my own mistakes and my own life: leaving GCash, the MBA, Filipino startups. That makes it stick.</p><p class="gave">Gave up: the coverage and structure of a textbook syllabus.</p></div></div></div>
       <div class="dec"><button aria-expanded="false"><span class="tag">UX</span>One correction per turn<span class="chev">›</span></button><div class="body"><div><p>A beginner who gets five corrections stops talking. One fix, “repeat it back,” then a personal question keeps the conversation going.</p><p class="gave">Gave up: catching every error in the moment.</p></div></div></div>
-      <div class="dec"><button aria-expanded="false"><span class="tag">PIVOT</span>Re-prioritised when the exam date was set<span class="chev">›</span></button><div class="body"><div><p>I moved from everyday chat to an exam-weighted mode with business vocabulary, since that was the goal that counted.</p><p class="gave">Gave up: breadth of casual conversation practice for the final two weeks.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">PIVOT</span>Re-prioritised when the exam date was set<span class="chev">›</span></button><div class="body"><div><p>I moved from everyday chat to an exam-weighted mode with business vocabulary, since that was the goal that counted.</p><p class="gave">Gave up: casual conversation practice for the final two weeks.</p></div></div></div>
       <div class="dec"><button aria-expanded="false"><span class="tag">SCOPE</span>No live sync between voice and text<span class="chev">›</span></button><div class="body"><div><p>Building live sync would have taken longer than the exam window. I sync in batches instead.</p><p class="gave">Gave up: a seamless experience, in exchange for shipping in time.</p></div></div></div>
+    </div>
+    <div class="biz">
+      <h4>If this were a business</h4>
+      <p>The same need exists beyond me: international students with a language requirement, and residents applying for Spanish nationality, which requires the DELE A2 exam.</p>
+      <ul><li>First test: would 10 IESE classmates with a Spanish exam use an exam-format speaking coach weekly for a month?</li></ul>
     </div>
   </article>
 
-  <!-- CASE 2 -->
+  <!-- CASE 4: EEAAO -->
   <article class="case reveal">
     <div class="case-head">
-      <div><div class="label">02 · Internal tool, built with Claude Code</div><h3>EEAAO: one operating system for MBA prep and the job search</h3></div>
+      <div><div class="label">04 · Internal tool, built with Claude Code</div><h3>EEAAO: one operating system for MBA prep and the job search</h3></div>
       <div class="meta">Nov 2026 · runs locally</div>
     </div>
+    <p class="bet"><span class="k">The bet</span>An MBA student’s scarce resource is attention, not information. Joining every source into one view that says what needs me next frees more time than any single better tool.</p>
     <div class="grid">
-      <div><h4>The problem</h4><p>An MBA week is spread over many places: cases on Blackboard, classes in Outlook, notes in Obsidian, files in Drive, and a job search with companies, contacts and deadlines on top. Most of my time went to finding things and switching context, not thinking.</p></div>
+      <div><h4>Who it’s for</h4><p>An MBA student running two goals at once: preparing cases for class and running an internship search.</p></div>
+      <div><h4>Why the alternatives fall short</h4><p>Blackboard, Outlook, Obsidian and Drive each work well alone, but none of them knows about the others. The switching cost lands on the student.</p></div>
       <div><h4>What I built</h4><ul>
-        <li>Starting from the IESE AI Club’s workshop starter, I grew a local dashboard with four tabs: Home, Acads, Calendar, Jobs.</li>
-        <li>Each upcoming case shows its status (downloaded, prepped, PDF, done, backed up to Drive), with one-click download of a class day’s materials.</li>
-        <li>A Jobs tab acts as a light CRM: companies, contacts, coffee chats and application milestones.</li>
-        <li>Written rules for the AI agent: every task is either MBA or Job Search, never mixed.</li>
+        <li>Starting from the IESE AI Club’s workshop starter, a local dashboard with four tabs: Home, Acads, Calendar, Jobs.</li>
+        <li>Each upcoming case shows its status (downloaded, prepped, done, backed up), with one-click download of a class day’s materials.</li>
+        <li>A Jobs tab as a light CRM: companies, contacts, coffee chats, applications.</li>
       </ul></div>
+      <div><h4>How I measured winning</h4><p>Shipping speed and use: 13 iterations in 16 days, each one fixing something that got in my way that week.</p></div>
     </div>
     <div class="stats">
       <div class="stat"><b>13</b><span>shipped iterations in 16 days (9–24 Nov)</span></div>
@@ -166,30 +252,10 @@
       <div class="stat"><b>0</b><span>data leaves my laptop</span></div>
     </div>
     <div class="decisions">
-      <h4>Key decisions</h4><p class="hint">Click each one to see what I gave up.</p>
+      <h4>Trade-offs</h4><p class="hint">Click to see what I gave up.</p>
       <div class="dec"><button aria-expanded="false"><span class="tag">PRIVACY</span>Local-only, read-only calendar sync<span class="chev">›</span></button><div class="body"><div><p>IESE turns calendar publishing off, so the tool reads my Outlook week without ever changing it, and keeps an offline copy.</p><p class="gave">Gave up: an app I could open from anywhere.</p></div></div></div>
       <div class="dec"><button aria-expanded="false"><span class="tag">COST</span>Separate the Download and Prep buttons<span class="chev">›</span></button><div class="body"><div><p>Downloading needs no AI. Splitting it from Prep means fetching files costs nothing and never waits behind a running job.</p><p class="gave">Gave up: the “one magic button” feel.</p></div></div></div>
       <div class="dec"><button aria-expanded="false"><span class="tag">TRUST</span>“Ask means ask”<span class="chev">›</span></button><div class="body"><div><p>A question gets an answer and options, never an action. With an agent that can write and delete files, predictability beat speed.</p><p class="gave">Gave up: some speed, since I confirm before anything changes.</p></div></div></div>
-    </div>
-  </article>
-
-  <!-- CASE 3 -->
-  <article class="case reveal">
-    <div class="case-head">
-      <div><div class="label">03 · At work · Zalora (Global Fashion Group)</div><h3>From 400 complaints to a returns experience customers rated higher</h3></div>
-      <div class="meta">2023–2024 · Manila</div>
-    </div>
-    <div class="grid">
-      <div><h4>The problem</h4><p>Returns were a top source of customer frustration, but the evidence sat in hundreds of free-text complaints that nobody had read as a whole.</p></div>
-      <div><h4>What I did</h4><ul>
-        <li>Ran an ML sentiment analysis of 400+ complaints and found the top 3 pain points in returns.</li>
-        <li>Turned them into a customer-experience strategy, then led and carried it out.</li>
-      </ul></div>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>7.5 → 8.1</b><span>NPS after the CX strategy</span></div>
-      <div class="stat"><b>400+</b><span>complaints analysed</span></div>
-      <div class="stat"><b>+23% / +12%</b><span>CTR / conversion from 6 segmentations I built</span></div>
     </div>
   </article>
 </div></section>
@@ -199,15 +265,44 @@
   <h2>Where I learned it</h2>
   <dl class="xp reveal">
     <dt>2026 – 2028</dt><dd><b>IESE Business School, MBA</b><span>Barcelona. IESE AI Club.</span></dd>
-    <dt>Oct 24 – Jul 26</dt><dd><b>GCash (Mynt) · Assistant Manager, Marketing Analytics</b><span>Sole analyst for 6 products and 13 stakeholders. Remittance customer profiling drove +6% MoM user growth. Supported McKinsey on acquisition campaigns in 4 countries. Automated a dashboard from 1.5 hrs to 17 min (−81%).</span></dd>
-    <dt>Jun 21 – Oct 24</dt><dd><b>Zalora Philippines · Associate Manager, Revenue Analytics</b><span>Product-mix traffic strategy: +20% YoY traffic in low season. Top 3 of 16 management trainees; revenue analyses presented to the CEO.</span></dd>
+    <dt>Oct 24 – Jul 26</dt><dd><b>GCash (Mynt) · Assistant Manager, Marketing Analytics</b><span>The Philippines’ largest fintech platform: 80M+ users, $140B annual transaction value.</span></dd>
+    <dt>Jun 21 – Oct 24</dt><dd><b>Zalora Philippines · Associate Manager, Revenue Analytics; Management Trainee</b><span>Top 3 of 16 management trainees, promoted ahead of cohort.</span></dd>
     <dt>2019 – 2020</dt><dd><b>Dept. of Finance &amp; NEDA, Philippines · Research intern</b><span>Fiscal and policy briefs for senior government officials.</span></dd>
     <dt>2017 – 2021</dt><dd><b>Ateneo de Manila University</b><span>B.A. Economics, Minor in Data Science &amp; Analytics.</span></dd>
   </dl>
 </div></section>
 
+<section id="skills"><div class="wrap">
+  <div class="label">Toolkit</div>
+  <h2>Skills, tools and methods</h2>
+  <p class="sub">Each one used in the work above.</p>
+  <div class="skills reveal">
+    <div class="skill-col"><h3>Strategy &amp; product methods</h3><ul>
+      <li>Customer profiling &amp; segmentation<small>GCash remittance; 6 segmentations at Zalora</small></li>
+      <li>Prioritisation &amp; trade-offs<small>Top 3 pain points; exam-mode pivot</small></li>
+      <li>Leading &amp; lagging metrics<small>Accuracy → exam result; NPS; MoM users</small></li>
+      <li>Voice-of-customer analysis<small>ML sentiment on 400+ complaints</small></li>
+      <li>Stakeholder management<small>13 stakeholders, 3 teams; McKinsey; the CEO</small></li>
+    </ul></div>
+    <div class="skill-col"><h3>Data &amp; analytics</h3><ul>
+      <li>SQL (advanced)<small>Dashboards and campaign reporting</small></li>
+      <li>Python (intermediate)<small>Automation, ML sentiment, segmentation</small></li>
+      <li>Excel (intermediate)<small>Revenue and macro analyses</small></li>
+      <li>Dashboards &amp; automation<small>8 dashboards; −81% update time</small></li>
+      <li>Economics &amp; data science<small>B.A. Economics; Eskwelabs Data Science Fellowship</small></li>
+    </ul></div>
+    <div class="skill-col"><h3>Building with AI</h3><ul>
+      <li>Claude &amp; Claude Code<small>Voy Tirando and EEAAO, end to end</small></li>
+      <li>Spaced-repetition design<small>Leitner system, 5 boxes</small></li>
+      <li>Agent rules &amp; guardrails<small>Written rulebooks; “ask means ask”</small></li>
+      <li>Obsidian, GitHub, Vercel<small>Notes, version control, this site</small></li>
+      <li>Languages<small>English, Filipino (native) · Spanish (A2)</small></li>
+    </ul></div>
+  </div>
+</div></section>
+
 <footer><div class="wrap">
-  Built with Claude Code for the IESE AI Club Portfolio Hackathon · November 2026 ·
+  Lorenzo Moreno · Barcelona · 2026 ·
   <a href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a>
 </div></footer>
 
@@ -224,7 +319,7 @@
       e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
       io.unobserve(e.target);
     });
-  },{threshold:.15});
+  },{threshold:.05});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
