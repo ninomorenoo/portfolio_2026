@@ -9,6 +9,9 @@
 <meta property="og:description" content="Four product bets: who they were for, what I said no to, and what happened.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6b45'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&family=Roboto+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#e9f0e8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#151b16" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -247,14 +250,14 @@
   <div class="contact">
     <form id="contact-form">
       <div class="row2">
-        <div><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
-        <div><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><input placeholder=" " id="cf-name" name="name" autocomplete="name" required><label for="cf-name">Name</label></div>
+        <div class="field"><input placeholder=" " id="cf-email" name="email" type="email" autocomplete="email" required><label for="cf-email">Email</label></div>
       </div>
       <div class="row2">
-        <div><label for="cf-company">Company</label><input id="cf-company" name="company" autocomplete="organization"></div>
-        <div><label for="cf-reason">Reason</label><select id="cf-reason" name="reason"><option>Recruiting</option><option>Coffee chat</option><option>Project or collaboration</option><option>Other</option></select></div>
+        <div class="field"><input placeholder=" " id="cf-company" name="company" autocomplete="organization"><label for="cf-company">Company</label></div>
+        <div class="field"><select id="cf-reason" name="reason"><option>Recruiting</option><option>Coffee chat</option><option>Project or collaboration</option><option>Other</option></select><label for="cf-reason">Reason</label></div>
       </div>
-      <label for="cf-message">Message</label><textarea id="cf-message" name="message" required></textarea>
+      <div class="field"><textarea placeholder=" " id="cf-message" name="message" required></textarea><label for="cf-message">Message</label></div>
       <div class="hp" aria-hidden="true"><label for="cf-website">Leave this empty</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
       <button class="btn primary" type="submit">Send message</button>
       <p class="form-status" aria-live="polite"></p>
