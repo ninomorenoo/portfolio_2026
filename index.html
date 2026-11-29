@@ -59,6 +59,23 @@
   .track{height:14px;background:#ebe7dc;border-radius:7px;overflow:hidden}
   .fill{height:100%;width:0;background:var(--accent);border-radius:7px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
   .fill.before{background:#a9b3ad}
+  .anim{margin-top:24px;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+  .anim-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .anim-state{transition:color .4s}
+  .anim.played .anim-state{color:var(--accent)}
+  .replay{font:600 12px/1 var(--mono);color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer;white-space:nowrap}
+  .replay:hover,.replay:focus-visible{border-color:var(--accent)}
+  .stage{position:relative;overflow:hidden;margin-top:10px}
+  .stage>*{position:absolute;left:0;top:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .6s ease,color .6s ease,background-color .6s ease;will-change:transform}
+  .dot{width:10px;height:10px;border-radius:50%;background:#a9b3ad}
+  .played .dot{background:var(--accent)}
+  .seg-label{font:600 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);opacity:0;white-space:nowrap}
+  .theme{font:700 16px/1.2 var(--sans);color:var(--accent);opacity:0;white-space:nowrap}
+  .played .seg-label,.played .theme{opacity:1}
+  .frag{font:13px/1.2 var(--sans);color:var(--muted);white-space:nowrap;opacity:.8}
+  .played .frag{color:var(--ink);opacity:1}
+  .anim-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  @media (max-width:560px){.frag{font-size:12px}.theme{font-size:15px}}
   .decisions{margin-top:26px}
   .decisions h4{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
   .hint{font-size:14px;color:var(--muted);margin:0 0 12px}
@@ -162,6 +179,11 @@
       </ul></div>
       <div><h4>How I measured winning</h4><p>Month-on-month growth in remittance users, tracked by campaign and corridor. I automated the international marketing dashboard with Python and SQL to track it.</p></div>
     </div>
+    <div class="anim" data-anim="seg" role="img" aria-label="Animation: one undivided crowd of remittance users sorts into four corridor segments, Saudi Arabia, USA, Canada and Kuwait, each with its own campaign">
+      <div class="anim-head"><span class="meta anim-state" data-before="Before: one campaign for every remittance user" data-after="After: a profile and a campaign per corridor">Before: one campaign for every remittance user</span><button class="replay" aria-label="Replay the segmentation animation">↻ Replay</button></div>
+      <div class="stage" aria-hidden="true"></div>
+      <p class="anim-note">Illustrative: dots are not real user counts.</p>
+    </div>
     <div class="stats">
       <div class="stat"><b>+6%</b><span>average MoM growth in users</span></div>
       <div class="stat"><b>4</b><span>countries, 3 campaigns monitored</span></div>
@@ -191,6 +213,11 @@
         <li>Revenue and macro analyses for the CEO, shaping quarterly strategy.</li>
       </ul></div>
       <div><h4>How I measured winning</h4><p>NPS for the returns experience; click-through and conversion for each segment; year-on-year traffic in the low season.</p></div>
+    </div>
+    <div class="anim" data-anim="cloud" role="img" aria-label="Animation: scattered customer complaints group into three pain points in returns">
+      <div class="anim-head"><span class="meta anim-state" data-before="Before: 400+ complaints, read one by one" data-after="After: 3 pain points in returns, fixed first">Before: 400+ complaints, read one by one</span><button class="replay" aria-label="Replay the complaints animation">↻ Replay</button></div>
+      <div class="stage" aria-hidden="true"></div>
+      <p class="anim-note">Illustrative: sample phrasing, not real complaints.</p>
     </div>
     <div class="stats">
       <div class="stat"><b>7.5 → 8.1</b><span>NPS after the CX strategy</span></div>
@@ -354,6 +381,70 @@
     });
   },{threshold:.05});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Case animations: GCash segmentation and Zalora complaint clouds
+  (function(){
+    const rnd=seed=>()=>((seed=(seed*16807)%2147483647)/2147483647);
+    const CORR=['Saudi Arabia','USA','Canada','Kuwait'];
+    const THEMES=[
+      ['Refund speed',['refund still pending','2 weeks, no money','where’s my refund?','so slow to refund']],
+      ['Pickup scheduling',['courier never came','pickup missed','rebooked twice','drop-off too far']],
+      ['Return status',['no updates','was it received?','tracking is blank','who do I ask?']]
+    ];
+    function setup(a){
+      const st=a.querySelector('.stage'), kind=a.dataset.anim, items=[];
+      if(kind==='seg'){
+        for(let i=0;i<48;i++){const d=document.createElement('span');d.className='dot';d.dataset.g=i%4;d.dataset.k=Math.floor(i/4);st.appendChild(d);items.push(d);}
+        CORR.forEach((c,g)=>{const l=document.createElement('span');l.className='seg-label';l.textContent=c;l.dataset.g=g;l.dataset.lab=1;st.appendChild(l);items.push(l);});
+      }else{
+        THEMES.forEach(([t,fr],g)=>{
+          const l=document.createElement('span');l.className='theme';l.textContent=t;l.dataset.g=g;l.dataset.lab=1;st.appendChild(l);items.push(l);
+          fr.forEach((f,k)=>{const e=document.createElement('span');e.className='frag';e.textContent=f;e.dataset.g=g;e.dataset.k=k;st.appendChild(e);items.push(e);});
+        });
+      }
+      a._items=items; a._played=false; layout(a);
+    }
+    function cells(w,n,narrow,h){
+      // centres of n cells: a row when wide, a column (cloud) or 2x2 grid (seg) when narrow
+      if(!narrow) return Array.from({length:n},(_,i)=>[w*(i+.5)/n,h/2]);
+      if(n===4) return [[w*.27,h*.25],[w*.73,h*.25],[w*.27,h*.75],[w*.73,h*.75]];
+      return Array.from({length:n},(_,i)=>[w/2,h*(i+.5)/n]);
+    }
+    function layout(a){
+      const st=a.querySelector('.stage'), w=st.clientWidth||600, narrow=w<560, kind=a.dataset.anim;
+      const h=kind==='seg'?(narrow?250:170):(narrow?400:190);
+      st.style.height=h+'px';
+      const r=rnd(kind==='seg'?7:11), C=cells(w,kind==='seg'?4:3,narrow,h);
+      a._items.forEach((el,i)=>{
+        const g=+el.dataset.g, k=+el.dataset.k, [cx,cy]=C[g];
+        // scattered start
+        const sx=w*(.06+.88*r()), sy=h*(.1+.8*r()), rot=(r()-.5)*(kind==='seg'?0:24);
+        el._from=`translate(${sx}px,${sy}px) translate(-50%,-50%) rotate(${rot}deg)`;
+        let tx,ty;
+        if(el.dataset.lab){ tx=cx; ty=kind==='seg'?cy+38:cy; }
+        else if(kind==='seg'){ tx=cx+((k%4)-1.5)*16; ty=cy+(Math.floor(k/4)-1.5)*16; }
+        else { const o=[[-66,-40],[66,-40],[-66,40],[66,40]][k]; tx=cx+o[0]*(narrow?1.05:1); ty=cy+o[1]*(narrow?.95:1); }
+        el._to=`translate(${tx}px,${ty}px) translate(-50%,-50%)`;
+        el.style.transitionDelay=a._played?(i%12)*25+'ms':'0ms';
+        el.style.transform=a._played?el._to:el._from;
+        if(el.dataset.lab) el.style.transform=a._played?el._to:`translate(${cx}px,${kind==='seg'?cy+38:cy}px) translate(-50%,-50%) scale(.6)`;
+      });
+    }
+    function setState(a,on){
+      a._played=on; a.classList.toggle('played',on);
+      const s=a.querySelector('.anim-state'); s.textContent=on?s.dataset.after:s.dataset.before;
+      layout(a);
+    }
+    function play(a){
+      setState(a,false);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>setState(a,true),500)));
+    }
+    const anims=[...document.querySelectorAll('[data-anim]')];
+    anims.forEach(a=>{ setup(a); a.querySelector('.replay').addEventListener('click',()=>play(a)); });
+    const aio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ play(e.target); aio.unobserve(e.target);} }),{threshold:.5});
+    anims.forEach(a=>aio.observe(a));
+    let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>anims.forEach(layout),150);});
+  })();
 </script>
 </body>
 </html>
