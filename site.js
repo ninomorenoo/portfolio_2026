@@ -87,8 +87,8 @@
   // Contact: posts to a Google Form; booking buttons open Google Calendar booking pages.
   // Fill these in once the Google Form and the booking pages exist.
   const CONTACT={
-    form:'',            // https://docs.google.com/forms/d/e/<ID>/formResponse
-    fields:{name:'',email:'',company:'',reason:'',message:''}, // entry.123456789 ids
+    form:'https://docs.google.com/forms/d/e/1FAIpQLSeB5ZznpUZmQfr18AJMYdLtd_y5f8kqV_9KkFbn4OOo57qEwQ/formResponse',
+    fields:{name:'entry.442394294',email:'entry.617294209',company:'entry.1274492327',reason:'entry.1988290374',message:'entry.1009529069'},
     bookCall:'https://calendar.app.google/j3LNXwZDibELkj6bA' // Google Calendar booking page
   };
   document.querySelectorAll('[data-book]').forEach(b=>{
@@ -101,7 +101,7 @@
     const st=cf.querySelector('.form-status'), btn=cf.querySelector('button[type=submit]');
     if(cf.website.value){ cf.reset(); st.className='form-status ok'; st.textContent='Thanks, message sent.'; return; }
     if(!CONTACT.form){ st.className='form-status err'; st.textContent='The form isn’t connected yet. Please reach me on LinkedIn for now.'; return; }
-    const fd=new FormData();
+    const fd=new URLSearchParams();
     for(const k in CONTACT.fields){ if(CONTACT.fields[k]) fd.append(CONTACT.fields[k], cf[k].value.trim()); }
     btn.disabled=true; st.className='form-status'; st.textContent='Sending…';
     try{ await fetch(CONTACT.form,{method:'POST',mode:'no-cors',body:fd});
