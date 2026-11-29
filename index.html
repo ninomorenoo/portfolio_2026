@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorenzo Moreno · Product strategy, fintech</title>
+<meta name="description" content="Lorenzo Moreno, IESE MBA 2028. A fintech operator who turns customer data into product bets, and builds the tools himself.">
+<style>
+  :root{
+    --bg:#f6f4ee; --card:#fffdf8; --ink:#1c1f1d; --muted:#5d6560; --line:#dcd8cc;
+    --accent:#1f6b45; --accent-soft:#e3efe7; --warn:#8a5a14;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  nav{position:sticky;top:0;z-index:5;background:rgba(246,244,238,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:20px;align-items:center;height:54px;font-size:14px}
+  nav .me{font-weight:700;margin-right:auto}
+  nav a{text-decoration:none;color:var(--muted)} nav a:hover{color:var(--ink)}
+  .label{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  header.hero{padding:84px 0 56px}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:14px 0 20px;letter-spacing:-.02em;max-width:17ch}
+  .hero p.lede{font-size:clamp(18px,2.1vw,21px);color:var(--muted);max-width:60ch;margin:0 0 28px}
+  .cursor{display:inline-block;width:.5ch;background:var(--accent);animation:blink 1.1s steps(1) infinite;margin-left:2px}
+  @keyframes blink{50%{opacity:0}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+  .chips li{font:13px/1 var(--mono);padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff} .btn.ghost{color:var(--accent);background:transparent}
+  .btn:focus-visible,button:focus-visible{outline:3px solid #8fc4a6;outline-offset:2px}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:30px;letter-spacing:-.01em;margin:10px 0 8px}
+  .sub{color:var(--muted);margin:0 0 30px;max-width:62ch}
+  .case{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px;margin:0 0 28px}
+  .case-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+  .case h3{font-size:24px;margin:6px 0 4px}
+  .meta{font:13px/1.4 var(--mono);color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px}
+  .grid h4{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .grid p,.grid ul{margin:0} .grid ul{padding-left:18px}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+  .stat{flex:1 1 160px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+  .stat b{display:block;font-size:28px;line-height:1.1;color:var(--accent);letter-spacing:-.01em}
+  .stat span{font-size:14px;color:var(--muted)}
+  .bars{margin-top:24px;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+  .bar-row{display:grid;grid-template-columns:110px 1fr 48px;gap:12px;align-items:center;margin:8px 0;font-size:14px}
+  .track{height:14px;background:#ebe7dc;border-radius:7px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--accent);border-radius:7px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .fill.before{background:#a9b3ad}
+  .decisions{margin-top:26px}
+  .decisions h4{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+  .hint{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .dec{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--card);overflow:hidden}
+  .dec button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:13px 16px;display:flex;gap:12px;align-items:flex-start;font-weight:600}
+  .dec button .tag{font:600 11px/1.6 var(--mono);color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:1px 7px;white-space:nowrap}
+  .dec button .chev{margin-left:auto;transition:transform .25s;color:var(--muted)}
+  .dec[data-open="true"] .chev{transform:rotate(90deg)}
+  .dec .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .dec[data-open="true"] .body{grid-template-rows:1fr}
+  .dec .body > div{overflow:hidden}
+  .dec .body p{margin:0;padding:0 16px 14px 16px;font-size:15.5px}
+  .dec .body .gave{color:var(--warn)}
+  .xp{display:grid;grid-template-columns:150px 1fr;gap:6px 22px;margin:0}
+  .xp dt{font:13px/1.6 var(--mono);color:var(--muted);padding-top:3px}
+  .xp dd{margin:0 0 20px}
+  .xp dd b{display:block}
+  .xp dd span{color:var(--muted);font-size:15.5px}
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (max-width:720px){
+    .grid{grid-template-columns:1fr}
+    .case{padding:22px}
+    nav .links a:not(:last-child){display:none}
+    .xp{grid-template-columns:1fr}.xp dt{padding:0}
+    .bar-row{grid-template-columns:84px 1fr 42px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="me">Lorenzo Moreno</span>
+  <span class="links" style="display:flex;gap:20px">
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a>
+  </span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="label">Product strategy · Fintech · IESE MBA ’28</div>
+  <h1>I turn customer data into product bets, and build the tools myself.<span class="cursor" aria-hidden="true">&nbsp;</span></h1>
+  <p class="lede">Five years inside two of Southeast Asia’s biggest consumer platforms: GCash (80M+ users) and Zalora. I’m doing the MBA in Barcelona to move from informing the product decision to owning it.</p>
+  <ul class="chips" aria-label="Strengths">
+    <li>Problem framing</li><li>Prioritisation &amp; trade-offs</li><li>Customer segmentation</li><li>SQL · Python</li><li>Building with AI</li>
+  </ul>
+  <div class="cta">
+    <a class="btn primary" href="#work">See three product decisions</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></header>
+
+<section id="work"><div class="wrap">
+  <div class="label">Selected work</div>
+  <h2>Three problems, and the trade-offs I made</h2>
+  <p class="sub">For each one: the real problem, what I built or changed, the decisions behind it (open them to see what I gave up), and what happened.</p>
+
+  <!-- CASE 1 -->
+  <article class="case reveal">
+    <div class="case-head">
+      <div><div class="label">01 · Personal product, built with Claude</div><h3>Voy Tirando: passing a Spanish oral exam in 5 weeks</h3></div>
+      <div class="meta">Oct–Nov 2026 · Barcelona</div>
+    </div>
+    <div class="grid">
+      <div><h4>The problem</h4><p>At A1–A2 level I had about 5 weeks to pass a CEFR A2 business-Spanish oral exam, worth 80% of the grade. Generic apps teach textbook Spanish. I needed spoken, colloquial Spain Spanish and the exam format: 30–60 second answers that use several tenses and connectors.</p></div>
+      <div><h4>What I built</h4><ul>
+        <li>A voice tutor run by a written rulebook: a Leitner spaced-repetition deck (5 boxes, 1→16-day intervals) and rotating role-plays.</li>
+        <li>A web app with a shared database. Phrases I capture mid-conversation (“Añade: …”) go into an inbox. An Examen tab holds 28 exam cards and 12 likely questions.</li>
+        <li>An exam-simulation mode for the final 2 weeks that corrects in a fixed priority: tense, then <i>gustar</i> agreement, then connectors.</li>
+      </ul></div>
+    </div>
+    <div class="bars" role="img" aria-label="First-try accuracy on exam vocabulary rose from 10% to 44% in 3 weeks">
+      <div class="meta" style="margin-bottom:6px">First-try accuracy on exam vocabulary</div>
+      <div class="bar-row"><span>Week 0</span><div class="track"><div class="fill before" data-w="10"></div></div><b>10%</b></div>
+      <div class="bar-row"><span>Week 3</span><div class="track"><div class="fill" data-w="44"></div></div><b>44%</b></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4.4×</b><span>first-try accuracy in 3 weeks</span></div>
+      <div class="stat"><b>~50</b><span>active cards, all from my own mistakes</span></div>
+      <div class="stat"><b>30 Nov</b><span>oral exam, the real test</span></div>
+    </div>
+    <div class="decisions">
+      <h4>Key decisions</h4><p class="hint">Click each one to see what I gave up.</p>
+      <div class="dec"><button aria-expanded="false"><span class="tag">BET</span>Spaced repetition over a fixed curriculum<span class="chev">›</span></button><div class="body"><div><p>The content comes from my own mistakes and my own life: leaving GCash, the MBA, Filipino startups. That makes it stick.</p><p class="gave">Gave up: the coverage and structure of a textbook syllabus.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">UX</span>One correction per turn<span class="chev">›</span></button><div class="body"><div><p>A beginner who gets five corrections stops talking. One fix, “repeat it back,” then a personal question keeps the conversation going.</p><p class="gave">Gave up: catching every error in the moment.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">PIVOT</span>Re-prioritised when the exam date was set<span class="chev">›</span></button><div class="body"><div><p>I moved from everyday chat to an exam-weighted mode with business vocabulary, since that was the goal that counted.</p><p class="gave">Gave up: breadth of casual conversation practice for the final two weeks.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">SCOPE</span>No live sync between voice and text<span class="chev">›</span></button><div class="body"><div><p>Building live sync would have taken longer than the exam window. I sync in batches instead.</p><p class="gave">Gave up: a seamless experience, in exchange for shipping in time.</p></div></div></div>
+    </div>
+  </article>
+
+  <!-- CASE 2 -->
+  <article class="case reveal">
+    <div class="case-head">
+      <div><div class="label">02 · Internal tool, built with Claude Code</div><h3>EEAAO: one operating system for MBA prep and the job search</h3></div>
+      <div class="meta">Nov 2026 · runs locally</div>
+    </div>
+    <div class="grid">
+      <div><h4>The problem</h4><p>An MBA week is spread over many places: cases on Blackboard, classes in Outlook, notes in Obsidian, files in Drive, and a job search with companies, contacts and deadlines on top. Most of my time went to finding things and switching context, not thinking.</p></div>
+      <div><h4>What I built</h4><ul>
+        <li>Starting from the IESE AI Club’s workshop starter, I grew a local dashboard with four tabs: Home, Acads, Calendar, Jobs.</li>
+        <li>Each upcoming case shows its status (downloaded, prepped, PDF, done, backed up to Drive), with one-click download of a class day’s materials.</li>
+        <li>A Jobs tab acts as a light CRM: companies, contacts, coffee chats and application milestones.</li>
+        <li>Written rules for the AI agent: every task is either MBA or Job Search, never mixed.</li>
+      </ul></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>13</b><span>shipped iterations in 16 days (9–24 Nov)</span></div>
+      <div class="stat"><b>4</b><span>sources joined: Blackboard, Outlook, Obsidian, Drive</span></div>
+      <div class="stat"><b>0</b><span>data leaves my laptop</span></div>
+    </div>
+    <div class="decisions">
+      <h4>Key decisions</h4><p class="hint">Click each one to see what I gave up.</p>
+      <div class="dec"><button aria-expanded="false"><span class="tag">PRIVACY</span>Local-only, read-only calendar sync<span class="chev">›</span></button><div class="body"><div><p>IESE turns calendar publishing off, so the tool reads my Outlook week without ever changing it, and keeps an offline copy.</p><p class="gave">Gave up: an app I could open from anywhere.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">COST</span>Separate the Download and Prep buttons<span class="chev">›</span></button><div class="body"><div><p>Downloading needs no AI. Splitting it from Prep means fetching files costs nothing and never waits behind a running job.</p><p class="gave">Gave up: the “one magic button” feel.</p></div></div></div>
+      <div class="dec"><button aria-expanded="false"><span class="tag">TRUST</span>“Ask means ask”<span class="chev">›</span></button><div class="body"><div><p>A question gets an answer and options, never an action. With an agent that can write and delete files, predictability beat speed.</p><p class="gave">Gave up: some speed, since I confirm before anything changes.</p></div></div></div>
+    </div>
+  </article>
+
+  <!-- CASE 3 -->
+  <article class="case reveal">
+    <div class="case-head">
+      <div><div class="label">03 · At work · Zalora (Global Fashion Group)</div><h3>From 400 complaints to a returns experience customers rated higher</h3></div>
+      <div class="meta">2023–2024 · Manila</div>
+    </div>
+    <div class="grid">
+      <div><h4>The problem</h4><p>Returns were a top source of customer frustration, but the evidence sat in hundreds of free-text complaints that nobody had read as a whole.</p></div>
+      <div><h4>What I did</h4><ul>
+        <li>Ran an ML sentiment analysis of 400+ complaints and found the top 3 pain points in returns.</li>
+        <li>Turned them into a customer-experience strategy, then led and carried it out.</li>
+      </ul></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>7.5 → 8.1</b><span>NPS after the CX strategy</span></div>
+      <div class="stat"><b>400+</b><span>complaints analysed</span></div>
+      <div class="stat"><b>+23% / +12%</b><span>CTR / conversion from 6 segmentations I built</span></div>
+    </div>
+  </article>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="label">Experience</div>
+  <h2>Where I learned it</h2>
+  <dl class="xp reveal">
+    <dt>2026 – 2028</dt><dd><b>IESE Business School, MBA</b><span>Barcelona. IESE AI Club.</span></dd>
+    <dt>Oct 24 – Jul 26</dt><dd><b>GCash (Mynt) · Assistant Manager, Marketing Analytics</b><span>Sole analyst for 6 products and 13 stakeholders. Remittance customer profiling drove +6% MoM user growth. Supported McKinsey on acquisition campaigns in 4 countries. Automated a dashboard from 1.5 hrs to 17 min (−81%).</span></dd>
+    <dt>Jun 21 – Oct 24</dt><dd><b>Zalora Philippines · Associate Manager, Revenue Analytics</b><span>Product-mix traffic strategy: +20% YoY traffic in low season. Top 3 of 16 management trainees; revenue analyses presented to the CEO.</span></dd>
+    <dt>2019 – 2020</dt><dd><b>Dept. of Finance &amp; NEDA, Philippines · Research intern</b><span>Fiscal and policy briefs for senior government officials.</span></dd>
+    <dt>2017 – 2021</dt><dd><b>Ateneo de Manila University</b><span>B.A. Economics, Minor in Data Science &amp; Analytics.</span></dd>
+  </dl>
+</div></section>
+
+<footer><div class="wrap">
+  Built with Claude Code for the IESE AI Club Portfolio Hackathon · November 2026 ·
+  <a href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a>
+</div></footer>
+
+<script>
+  document.querySelectorAll('.dec button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const d=b.parentElement, open=d.dataset.open==='true';
+      d.dataset.open=String(!open); b.setAttribute('aria-expanded',String(!open));
+    });
+  });
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+      io.unobserve(e.target);
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
