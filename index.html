@@ -86,9 +86,21 @@
   .skill-col li{padding:8px 0;border-top:1px solid var(--line);font-size:15.5px}
   .skill-col li:first-child{border-top:0}
   .skill-col li small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+  .shots figure{margin:0}
+  .shot{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.08);transition:transform .25s ease,box-shadow .25s ease}
+  .shot:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+  .shot img{display:block;width:100%;height:auto}
+  .shots.three{grid-template-columns:repeat(3,1fr)}
+  .shots.three .shot img{aspect-ratio:4/5;object-fit:cover;object-position:top;background:#eef0f7}
+  .shots figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+  .lightbox{position:fixed;inset:0;z-index:20;background:rgba(10,12,11,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+  .hero-row{display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:center}
+  .portrait{width:240px;height:240px;border-radius:50%;object-fit:cover;border:6px solid var(--card);box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.12)}
+  @media (max-width:820px){.hero-row{grid-template-columns:1fr;gap:24px}.portrait{width:132px;height:132px;order:-1}.shots,.shots.three{grid-template-columns:1fr}}
   footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-  .reveal{opacity:.001;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
-  .reveal.in{opacity:1;transform:none}
   @media (max-width:820px){ .skills{grid-template-columns:1fr} }
   @media (max-width:720px){
     .grid{grid-template-columns:1fr}
@@ -111,7 +123,7 @@
   </span>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero"><div class="wrap hero-row"><div>
   <div class="label">Product strategy · Fintech · IESE MBA ’28</div>
   <h1>I turn customer data into product bets, and build the tools myself.<span class="cursor" aria-hidden="true">&nbsp;</span></h1>
   <p class="lede">Five years inside two of Southeast Asia’s biggest consumer platforms: GCash (80M+ users) and Zalora. I’m doing the MBA in Barcelona to move from informing the product decision to owning it.</p>
@@ -122,7 +134,10 @@
     <a class="btn primary" href="#work">See four product bets</a>
     <a class="btn ghost" href="https://www.linkedin.com/in/lorenzoe-moreno" target="_blank" rel="noopener">LinkedIn</a>
   </div>
+  </div>
+  <img class="portrait" src="images/lorenzo.jpg" alt="Portrait of Lorenzo Moreno" width="640" height="640">
 </div></header>
+<div class="lightbox" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
 
 <section id="work"><div class="wrap">
   <div class="label">Selected work</div>
@@ -205,6 +220,11 @@
       </ul></div>
       <div><h4>How I measured winning</h4><p>Leading metric: first-try accuracy on exam vocabulary. Lagging metric: the oral exam result on 30 Nov.</p></div>
     </div>
+    <div class="shots three">
+      <figure><button class="shot" aria-label="Enlarge: practice card"><img src="images/vt-practice.jpg" alt="Voy Tirando practice card: say it aloud in Spanish, then rate it; 14-day activity and 89% review accuracy" loading="lazy" width="1200" height="1546"></button><figcaption>Practice: say it aloud, then rate it. The rating sets when the card comes back.</figcaption></figure>
+      <figure><button class="shot" aria-label="Enlarge: exam simulation"><img src="images/vt-exam.jpg" alt="Voy Tirando exam tab: a teacher-style question, a checklist of tenses and connectors, and a model answer with connectors highlighted" loading="lazy" width="900" height="1260"></button><figcaption>Exam mode: one open question at a time, checked against what the exam grades.</figcaption></figure>
+      <figure><button class="shot" aria-label="Enlarge: add phrases"><img src="images/vt-add.jpg" alt="Voy Tirando add tab: ask Claude for phrases for a real-life situation, or save your own" loading="lazy" width="1000" height="1250"></button><figcaption>Add: phrases come from my own day, or from Claude for a situation I choose.</figcaption></figure>
+    </div>
     <div class="bars" role="img" aria-label="First-try accuracy on exam vocabulary rose from 10% to 44% in 3 weeks">
       <div class="meta" style="margin-bottom:6px">First-try accuracy on exam vocabulary</div>
       <div class="bar-row"><span>Week 0</span><div class="track"><div class="fill before" data-w="10"></div></div><b>10%</b></div>
@@ -232,7 +252,7 @@
   <!-- CASE 4: EEAAO -->
   <article class="case reveal">
     <div class="case-head">
-      <div><div class="label">04 · Internal tool, built with Claude Code</div><h3>EEAAO: one operating system for MBA prep and the job search</h3></div>
+      <div><div class="label">04 · Internal tool, built with Claude Code</div><h3>EEAAO (Everything Everywhere All At Once) System: one place for MBA prep and the job search</h3></div>
       <div class="meta">Nov 2026 · runs locally</div>
     </div>
     <p class="bet"><span class="k">The bet</span>An MBA student’s scarce resource is attention, not information. Joining every source into one view that says what needs me next frees more time than any single better tool.</p>
@@ -246,8 +266,13 @@
       </ul></div>
       <div><h4>How I measured winning</h4><p>Shipping speed and use: 13 iterations in 16 days, each one fixing something that got in my way that week.</p></div>
     </div>
+    <div class="shots">
+      <figure><button class="shot" aria-label="Enlarge: Acads overview"><img src="images/eeaao-acads.jpg" alt="EEAAO dashboard, Acads overview: prep status for the week and one-click download for the next class day" loading="lazy" width="1600" height="1000"></button><figcaption>Acads overview: what needs prep this week, and one click to get the next class day ready.</figcaption></figure>
+      <figure><button class="shot" aria-label="Enlarge: case list"><img src="images/eeaao-cases.jpg" alt="EEAAO dashboard, case list with status pills: created, prepped, PDF, done" loading="lazy" width="1600" height="1000"></button><figcaption>Every case with its status pills, filtered by course.</figcaption></figure>
+    </div>
     <div class="stats">
       <div class="stat"><b>13</b><span>shipped iterations in 16 days (9–24 Nov)</span></div>
+
       <div class="stat"><b>4</b><span>sources joined: Blackboard, Outlook, Obsidian, Drive</span></div>
       <div class="stat"><b>0</b><span>data leaves my laptop</span></div>
     </div>
@@ -313,6 +338,12 @@
       d.dataset.open=String(!open); b.setAttribute('aria-expanded',String(!open));
     });
   });
+  const lb=document.querySelector('.lightbox'), lbImg=lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(s=>s.addEventListener('click',()=>{
+    const i=s.querySelector('img'); lbImg.src=i.src; lbImg.alt=i.alt; lb.classList.add('open');
+  }));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('open'); });
   const io=new IntersectionObserver(es=>{
     es.forEach(e=>{ if(!e.isIntersecting) return;
       e.target.classList.add('in');
