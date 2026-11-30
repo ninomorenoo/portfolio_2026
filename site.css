@@ -533,3 +533,37 @@ section{border-top-color:var(--md-outline-variant)}
 .mkt-cap{margin:8px 0 0;font-size:14.5px;line-height:20px;color:var(--md-on-surface)}
 @media (max-width:720px){.mkt-stage{height:400px}.mkt-stage .lab{font-size:12px}}
 .mkt .src{margin:6px 0 0;font-size:12px;line-height:16px;color:var(--md-on-surface-variant)}
+
+/* Zalora story: offer, then the cost of free returns */
+.offer{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:8px}
+.ocard{border-radius:16px;background:var(--md-secondary-container);color:var(--md-on-secondary-container);padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:relative;overflow:hidden}
+.ocard .ms{font-size:32px;margin:0 0 6px;color:var(--md-primary)}
+.ocard b{font:500 20px/26px var(--sans)}
+.ocard span:not(.ms){font-size:14px;line-height:20px}
+.oplus{align-self:center;font:400 32px/1 var(--sans);color:var(--md-on-surface-variant)}
+.loop-track{position:relative;height:30px;width:100%;margin-top:10px;border-top:2px dashed var(--md-outline-variant)}
+.loop-track i{position:absolute;top:-16px;left:0;font-style:normal}
+.loop-track .ms{font-size:24px;margin:0;color:var(--md-on-secondary-container)}
+.slide.on .loop-track i{animation:d-shuttle 2.4s var(--md-ease) 1.6s infinite alternate both}
+@keyframes d-shuttle{from{left:calc(100% - 26px)}to{left:0}}
+.cost{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:8px}
+.ccard{border-radius:12px;background:var(--md-surface-container-high);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.ccard h5{margin:0;font:500 12px/16px var(--sans);letter-spacing:.5px;color:var(--md-on-surface-variant)}
+.parcels{position:relative;height:40px;border-bottom:2px solid var(--md-outline-variant)}
+.parcels i{position:absolute;left:8px;bottom:4px;font-style:normal;opacity:0}
+.parcels .ms{font-size:26px;margin:0;color:var(--md-on-surface-variant)}
+.parcels b{position:absolute;right:6px;bottom:4px}.parcels b .ms{color:var(--md-error)}
+.slide.on .parcels i{animation:d-back 1.6s var(--md-ease) var(--d) both}
+@keyframes d-back{0%{opacity:0;left:calc(100% - 40px)}15%{opacity:1}100%{opacity:1;left:8px}}
+.parcels i:nth-child(2){bottom:4px;margin-left:30px}.parcels i:nth-child(3){margin-left:60px}
+.pl{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;font:500 13px/1 var(--sans);color:var(--md-on-surface-variant)}
+.pl-track{height:16px;border-radius:8px;background:var(--md-surface-container-highest);overflow:hidden}
+.pl-fill{height:100%;width:58%;border-radius:8px;background:var(--md-error)}
+.slide.on .pl-fill{animation:d-shrink 2.4s var(--md-ease) .4s both}
+@keyframes d-shrink{from{width:100%;background:var(--md-primary)}}
+.down{display:flex;align-items:center;gap:8px;color:var(--md-error)}
+.down .ms{font-size:40px;margin:0}
+.down b{font:400 32px/1 var(--sans)}
+.ccap{font-size:13px;color:var(--md-on-surface-variant)}
+.zclaim.goal{background:var(--md-tertiary-container);color:var(--md-on-tertiary-container)}
+@media (max-width:720px){.offer{grid-template-columns:1fr}.oplus{justify-self:center}.cost{grid-template-columns:1fr}.ocard{padding:14px}}
