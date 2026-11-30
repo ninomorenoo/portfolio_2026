@@ -160,3 +160,56 @@
       dio.observe(deck);
     });
   })();
+
+  // GCash deep dive: 219 dots (one per 10,000 OFWs) gather into my three market bubbles
+  (function(){
+    const box=document.querySelector('[data-market]'); if(!box) return;
+    const stage=box.querySelector('.mkt-stage'), prev=box.querySelector('.prev'), next=box.querySelector('.next');
+    const label=box.querySelector('.deck-label'), dotsNav=[...box.querySelectorAll('.deck-dots button')], caps=[...box.querySelectorAll('.mkt-cap')];
+    const M=[{n:'Saudi Arabia',k:48,t:'≈ 480k workers'},{n:'USA + Canada',k:20,t:'≈ 200k workers'},{n:'Kuwait',k:14,t:'≈ 140k workers'}];
+    const TOTAL=219, OTHER=TOTAL-M.reduce((a,m)=>a+m.k,0);
+    const titles=['The whole market: Filipinos working abroad','Assigned to my markets, sized by workers there'];
+    const dots=[]; let g=0;
+    M.forEach((m,mi)=>{for(let i=0;i<m.k;i++) dots.push({grp:mi,idx:i});});
+    for(let i=0;i<OTHER;i++) dots.push({grp:-1,idx:i});
+    // mix them in the crowd: a fixed shuffle
+    const order=dots.map((_,i)=>i); let seed=9; const r=()=>((seed=(seed*16807)%2147483647)/2147483647);
+    for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1)); [order[i],order[j]]=[order[j],order[i]];}
+    const els=dots.map((d,i)=>{const e=document.createElement('span'); e.className='md '+(d.grp<0?'o':'m'); e.style.transitionDelay=(i%40)*12+'ms'; stage.appendChild(e); return e;});
+    const rings=M.map(()=>{const e=document.createElement('span'); e.className='ring'; stage.prepend(e); return e;});
+    const labs=M.map(m=>{const e=document.createElement('span'); e.className='lab'; e.innerHTML=`${m.n}<small>${m.t}</small>`; stage.appendChild(e); return e;});
+    const olab=document.createElement('span'); olab.className='lab'; olab.innerHTML=`Other countries<small>≈ 1.37M workers</small>`; stage.appendChild(olab);
+    let step=0;
+    function layout(){
+      const w=stage.clientWidth, h=stage.clientHeight, narrow=w<560, ds=narrow?6:8, gap=narrow?4:6, cell=ds+gap;
+      stage.style.setProperty('--ds',ds+'px');
+      if(step===0){
+        const cols=Math.min(30,Math.floor((w-10)/cell)), rows=Math.ceil(TOTAL/cols), x0=(w-cols*cell+gap)/2, y0=(h-rows*cell+gap)/2;
+        order.forEach((di,pos)=>{ els[di].style.transform=`translate(${x0+(pos%cols)*cell}px,${y0+Math.floor(pos/cols)*cell}px)`; });
+      } else {
+        const c=ds*0.78, cx=narrow?[w*.27,w*.73,w*.5]:[w*.2,w*.5,w*.8], cy=narrow?[h*.2,h*.2,h*.53]:[h*.36,h*.36,h*.36];
+        const Rmax=c*Math.sqrt(M[0].k)+ds+6;
+        M.forEach((m,mi)=>{
+          const R=c*Math.sqrt(m.k)+ds+6;
+          rings[mi].style.cssText=`width:${2*R}px;height:${2*R}px;left:${cx[mi]-R}px;top:${cy[mi]-R}px`;
+          labs[mi].style.cssText=`left:${cx[mi]}px;top:${cy[mi]+(narrow?R:Rmax)+6}px;transform:translateX(-50%)`;
+        });
+        let o=0; const ocols=Math.min(40,Math.floor((w-10)/(ds+3))), oy=h-(Math.ceil(OTHER/ocols))*(ds+3)-46, ox=(w-ocols*(ds+3))/2;
+        dots.forEach((d,i)=>{
+          if(d.grp>=0){ const a=d.idx*2.39996, rr=c*Math.sqrt(d.idx+.5);
+            els[i].style.transform=`translate(${cx[d.grp]+rr*Math.cos(a)-ds/2}px,${cy[d.grp]+rr*Math.sin(a)-ds/2}px)`; }
+          else { els[i].style.transform=`translate(${ox+(o%ocols)*(ds+3)}px,${oy+Math.floor(o/ocols)*(ds+3)}px)`; o++; }
+        });
+        olab.style.cssText=`left:${w/2}px;top:${h-40}px;transform:translateX(-50%)`;
+      }
+    }
+    function go(i){
+      step=Math.max(0,Math.min(1,i)); stage.classList.toggle('s2',step===1); layout();
+      label.innerHTML=`<span>${step+1} / 2</span>${titles[step]}`; prev.disabled=step===0; next.disabled=step===1;
+      dotsNav.forEach((d,k)=>d.setAttribute('aria-current',String(k===step))); caps.forEach((c,k)=>c.hidden=k!==step);
+    }
+    prev.addEventListener('click',()=>go(0)); next.addEventListener('click',()=>go(1));
+    dotsNav.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
+    let t; addEventListener('resize',()=>{clearTimeout(t); t=setTimeout(layout,150);});
+    go(0);
+  })();
