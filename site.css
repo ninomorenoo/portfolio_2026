@@ -567,3 +567,4 @@ section{border-top-color:var(--md-outline-variant)}
 .ccap{font-size:13px;color:var(--md-on-surface-variant)}
 .zclaim.goal{background:var(--md-tertiary-container);color:var(--md-on-tertiary-container)}
 @media (max-width:720px){.offer{grid-template-columns:1fr}.oplus{justify-self:center}.cost{grid-template-columns:1fr}.ocard{padding:14px}}
+.stat b .ms,.nps .ms{font-size:1em;margin:0;vertical-align:-.12em;color:inherit}
