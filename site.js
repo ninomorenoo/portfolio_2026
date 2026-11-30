@@ -124,12 +124,12 @@
   (function(){
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     function countUp(el){
-      const to=parseFloat(el.dataset.count), dec=+(el.dataset.dec||0), pre=el.dataset.pre||'', suf=el.dataset.suf||'';
+      const from=parseFloat(el.dataset.from||0), to=parseFloat(el.dataset.count), dec=+(el.dataset.dec||0), pre=el.dataset.pre||'', suf=el.dataset.suf||'';
       const fmt=v=>pre+v.toFixed(dec)+suf, delay=+(el.dataset.delay||0), dur=+(el.dataset.dur||1400);
       if(reduce){el.textContent=fmt(to);return;}
-      clearTimeout(el._t); cancelAnimationFrame(el._r); el.textContent=fmt(0);
+      clearTimeout(el._t); cancelAnimationFrame(el._r); el.textContent=fmt(from);
       el._t=setTimeout(()=>{const t0=performance.now();
-        const step=now=>{const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); el.textContent=(p<1&&suf==='+')?pre+(to*e).toFixed(dec):fmt(to*e); if(p<1) el._r=requestAnimationFrame(step);};
+        const step=now=>{const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); const v=from+(to-from)*e; el.textContent=(p<1&&suf==='+')?pre+v.toFixed(dec):fmt(v); if(p<1) el._r=requestAnimationFrame(step);};
         el._r=requestAnimationFrame(step);},delay);
     }
     document.querySelectorAll('[data-deck]').forEach(deck=>{
