@@ -118,3 +118,45 @@
       || navigation.activation.navigationType==='traverse' && order(navigation.activation.entry.url)===0;
     e.viewTransition.types.add(back?'back':'forward');
   });
+
+  // Slide decks (GCash, Zalora): arrows, dots, swipe and keys. Each slide's
+  // animation replays when it is shown; the first plays when the deck scrolls into view.
+  (function(){
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function countUp(el){
+      const to=parseFloat(el.dataset.count), dec=+(el.dataset.dec||0), pre=el.dataset.pre||'', suf=el.dataset.suf||'';
+      const fmt=v=>pre+v.toFixed(dec)+suf, delay=+(el.dataset.delay||0), dur=+(el.dataset.dur||1400);
+      if(reduce){el.textContent=fmt(to);return;}
+      clearTimeout(el._t); cancelAnimationFrame(el._r); el.textContent=fmt(0);
+      el._t=setTimeout(()=>{const t0=performance.now();
+        const step=now=>{const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); el.textContent=(p<1&&suf==='+')?pre+(to*e).toFixed(dec):fmt(to*e); if(p<1) el._r=requestAnimationFrame(step);};
+        el._r=requestAnimationFrame(step);},delay);
+    }
+    document.querySelectorAll('[data-deck]').forEach(deck=>{
+      const track=deck.querySelector('.deck-track'), slides=[...deck.querySelectorAll('.slide')];
+      const prev=deck.querySelector('.prev'), next=deck.querySelector('.next'), dots=[...deck.querySelectorAll('.deck-dots button')];
+      const label=deck.querySelector('.deck-label'); let cur=0;
+      function show(i){
+        cur=Math.max(0,Math.min(slides.length-1,i));
+        track.style.transform=`translateX(${-cur*100}%)`;
+        slides.forEach((s,k)=>{ s.classList.remove('on'); s.setAttribute('aria-hidden',String(k!==cur)); s.inert=k!==cur; });
+        void slides[cur].offsetWidth; slides[cur].classList.add('on');
+        slides[cur].querySelectorAll('[data-count]').forEach(countUp);
+        label.innerHTML=`<span>${cur+1} / ${slides.length}</span>${slides[cur].dataset.title}`;
+        prev.disabled=cur===0; next.disabled=cur===slides.length-1;
+        dots.forEach((d,k)=>d.setAttribute('aria-current',String(k===cur)));
+        next.classList.remove('pulse');
+      }
+      prev.addEventListener('click',()=>show(cur-1));
+      next.addEventListener('click',()=>show(cur+1));
+      dots.forEach((d,k)=>d.addEventListener('click',()=>show(k)));
+      deck.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){show(cur+1);} if(e.key==='ArrowLeft'){show(cur-1);} });
+      let x0=null; const view=deck.querySelector('.deck-view');
+      view.addEventListener('pointerdown',e=>{x0=e.clientX;});
+      view.addEventListener('pointerup',e=>{ if(x0===null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>40) show(cur+(dx<0?1:-1)); });
+      slides.forEach((s,k)=>{ s.setAttribute('aria-hidden',String(k!==0)); s.inert=k!==0; });
+      prev.disabled=true; dots[0].setAttribute('aria-current','true');
+      const dio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ show(0); next.classList.add('pulse'); dio.disconnect(); } }),{threshold:.45});
+      dio.observe(deck);
+    });
+  })();

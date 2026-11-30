@@ -331,3 +331,156 @@ section{border-top-color:var(--md-outline-variant)}
 @keyframes slide-in-right{0%{transform:translateX(30px);opacity:0}35%{opacity:0}100%{transform:none;opacity:1}}
 @keyframes slide-out-right{0%{transform:none;opacity:1}35%{opacity:0}100%{transform:translateX(30px);opacity:0}}
 @keyframes slide-in-left{0%{transform:translateX(-30px);opacity:0}35%{opacity:0}100%{transform:none;opacity:1}}
+
+/* =====================================================================
+   Slide decks on the home page (GCash, Zalora). Base styles are the
+   FINAL state; animations start from the first frame (fill-mode both),
+   so with reduced motion or no JS every slide simply shows its result.
+   ===================================================================== */
+.deck{margin-top:22px;background:var(--md-surface-container);border-radius:16px;padding:16px 16px 14px;position:relative}
+.deck-head{display:flex;align-items:center;gap:12px;min-height:40px}
+.deck-label{font:500 14px/20px var(--sans);letter-spacing:.1px;color:var(--md-on-surface)}
+.deck-label span{color:var(--md-on-surface-variant);font-weight:400;margin-right:6px}
+.deck-nav{margin-left:auto;display:flex;gap:8px}
+.deck-btn{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:20px;display:grid;place-items:center;cursor:pointer;color:var(--md-on-surface-variant);box-shadow:inset 0 0 0 1px var(--md-outline);position:relative;isolation:isolate;font:500 18px/1 var(--sans)}
+.deck-btn.next{background:var(--md-primary);color:var(--md-on-primary);box-shadow:none}
+.deck-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;transition:opacity .2s var(--md-ease);z-index:-1}
+.deck-btn:hover::before{opacity:.08}.deck-btn:active::before{opacity:.12}
+.deck-btn:focus-visible{outline:3px solid var(--md-primary);outline-offset:2px}
+.deck-btn[disabled]{opacity:.38;cursor:default}.deck-btn[disabled]::before{display:none}
+.deck-btn.next.pulse{animation:deck-pulse 1.6s var(--md-ease) 2}
+@keyframes deck-pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,105,75,.0)}50%{box-shadow:0 0 0 8px rgba(52,105,75,.18)}}
+.deck-view{overflow:hidden;margin-top:10px;border-radius:12px;touch-action:pan-y}
+.deck-track{display:flex;transition:transform .45s var(--md-ease)}
+.slide{flex:0 0 100%;min-width:0;position:relative;padding:8px 4px 4px;min-height:300px;display:flex;flex-direction:column}
+.slide .src{margin:auto 0 0;padding-top:10px;font-size:12px;line-height:16px;color:var(--md-on-surface-variant)}
+.deck-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.deck-dots button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:4px;background:var(--md-outline-variant);transition:width .3s var(--md-ease),background-color .3s}
+.deck-dots button[aria-current="true"]{width:24px;background:var(--md-primary)}
+.deck-dots button:focus-visible{outline:2px solid var(--md-primary);outline-offset:3px}
+
+/* shared animation helpers */
+@keyframes d-fade{from{opacity:0}}
+@keyframes d-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes d-pop{from{opacity:0;transform:scale(.3)}}
+@keyframes d-grow{from{width:0}}
+.slide.on .a-fade{animation:d-fade .6s var(--md-ease) var(--d,0s) both}
+.slide.on .a-rise{animation:d-rise .7s var(--md-ease) var(--d,0s) both}
+.slide.on .a-pop{animation:d-pop .6s cubic-bezier(.3,1.4,.5,1) var(--d,0s) both}
+
+/* GCash 1: population -> registered -> monthly active */
+.hbars{display:grid;gap:14px;margin-top:8px}
+.hb{display:grid;grid-template-columns:200px 1fr 70px;gap:12px;align-items:center}
+.hb-name{font-size:14px;line-height:18px;color:var(--md-on-surface-variant)}
+.hb-track{height:22px;border-radius:11px;background:var(--md-surface-container-highest);overflow:hidden}
+.hb-fill{height:100%;width:var(--w);border-radius:11px;background:var(--md-primary)}
+.hb-fill.pop{background:var(--md-outline)}
+.hb-fill.reg{background:var(--md-secondary)}
+.slide.on .hb-fill{animation:d-grow 1.4s var(--md-ease) var(--d,0s) both}
+.hb b{font:400 22px/1 var(--sans);color:var(--md-on-surface);text-align:right}
+.badge1{align-self:flex-start;margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:var(--md-primary-container);color:var(--md-on-primary-container);font:500 16px/22px var(--sans)}
+.badge1 .no1{font:500 28px/1 var(--sans)}
+.badge1 small{display:block;font-weight:400;font-size:13px;line-height:16px}
+
+/* GCash 2: 100 dots, 2 of them stay lit */
+.dots-wrap{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;margin-top:6px}
+.pdots{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;max-width:520px}
+.pdots i{display:block;aspect-ratio:1;border-radius:50%;background:var(--md-outline-variant);opacity:.35}
+.pdots i.ofw{background:var(--md-primary);opacity:1;transform:scale(1.35)}
+@keyframes d-dot-in{from{opacity:0;transform:scale(0)}}
+@keyframes d-dot-dim{0%{opacity:1;background:var(--md-secondary)}100%{opacity:.35}}
+@keyframes d-dot-ofw{0%{opacity:0;transform:scale(0)}40%{opacity:1;transform:scale(1);background:var(--md-secondary)}70%{transform:scale(1)}100%{transform:scale(1.35)}}
+.slide.on .pdots i{animation:d-dot-in .3s var(--md-ease) calc(var(--i)*12ms) both,d-dot-dim .8s var(--md-ease) 2.4s both}
+.slide.on .pdots i.ofw{animation:d-dot-ofw 3.4s var(--md-ease) calc(var(--i)*12ms) both}
+.funnel{display:grid;gap:6px;min-width:190px}
+.funnel .big{font:400 32px/1.1 var(--sans);color:var(--md-on-surface)}
+.funnel .arrow{color:var(--md-on-surface-variant);font-size:20px;line-height:1}
+.funnel .small{font:400 32px/1.1 var(--sans);color:var(--md-primary)}
+.funnel span{font-size:14px;line-height:18px;color:var(--md-on-surface-variant)}
+.dots-key{margin:10px 0 0;font-size:13px;color:var(--md-on-surface-variant)}
+
+/* GCash 3-4: market bubbles sized by OFW share */
+.bubbles{display:flex;justify-content:center;align-items:flex-end;gap:clamp(16px,5vw,56px);margin-top:6px;flex-wrap:nowrap}
+.bub{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;flex:0 1 auto;min-width:0}
+.bub{--k:1}
+.bub .c{width:calc(var(--r)*var(--k)*2px);height:calc(var(--r)*var(--k)*2px);border-radius:50%;background:var(--md-primary-container);color:var(--md-on-primary-container);display:grid;place-items:center;font:400 20px/1 var(--sans)}
+.bub .n{font:500 14px/18px var(--sans);color:var(--md-on-surface)}
+.bub .s{font-size:12.5px;line-height:16px;color:var(--md-on-surface-variant);max-width:160px}
+.slide.on .bub .c.grow{animation:d-pop .9s cubic-bezier(.3,1.3,.5,1) var(--d,0s) both}
+.camp{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:2px}
+.camp em{font-style:normal;display:inline-block;padding:6px 10px;border-radius:8px;background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);font:500 12.5px/16px var(--sans);max-width:170px}
+
+/* Zalora 1: markets as pins */
+.zmap{position:relative;height:250px;margin:6px 8px 0;background-image:radial-gradient(var(--md-outline-variant) 1px,transparent 1.2px);background-size:16px 16px;border-radius:12px}
+.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
+.pin i{display:block;width:14px;height:14px;border-radius:50%;background:var(--md-primary);box-shadow:0 0 0 4px var(--md-surface-container)}
+.pin.me i{width:22px;height:22px;background:var(--md-tertiary)}
+.pin b{position:absolute;white-space:nowrap;font:500 13px/16px var(--sans);color:var(--md-on-surface);left:20px;top:50%;transform:translateY(-50%)}
+.pin.l b{left:auto;right:20px}.pin.up b{top:-14px;left:50%;transform:translateX(-50%)}.pin.dn b{top:auto;bottom:-20px;left:50%;transform:translateX(-50%)}
+.pin.me b{color:var(--md-tertiary)}
+.pin.me b small{display:block;font-weight:400;font-size:11.5px}
+.slide.on .pin{animation:d-pin .6s cubic-bezier(.3,1.4,.5,1) var(--d,0s) both}
+@keyframes d-pin{from{opacity:0;transform:translate(-50%,-140%)}}
+.zclaim{align-self:flex-start;margin-top:12px;padding:8px 14px;border-radius:12px;background:var(--md-primary-container);color:var(--md-on-primary-container);font:500 15px/20px var(--sans)}
+
+/* Zalora 2: complaints pile up, NPS falls */
+.z2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:stretch;margin-top:4px}
+.pile{position:relative;min-height:210px;border-radius:12px;background:var(--md-surface-container-high);overflow:hidden}
+.pile em{position:absolute;left:var(--x);top:var(--y);font-style:normal;padding:5px 10px;border-radius:8px;background:var(--md-surface-container-lowest);color:var(--md-on-surface);font-size:12.5px;line-height:16px;white-space:nowrap;box-shadow:var(--md-elev-1);transform:rotate(var(--r))}
+.slide.on .pile em{animation:d-drop .5s var(--md-ease) var(--d) both}
+@keyframes d-drop{from{opacity:0;transform:translateY(-90px) rotate(var(--r))}}
+.pile .cnt{position:absolute;right:12px;bottom:10px;font:400 26px/1 var(--sans);color:var(--md-on-surface)}
+.pile .cnt small{font-size:13px;color:var(--md-on-surface-variant)}
+.npsbox{border-radius:12px;background:var(--md-surface-container-high);padding:12px 14px;display:flex;flex-direction:column}
+.npsbox h5{margin:0;font:500 12px/16px var(--sans);letter-spacing:.5px;color:var(--md-on-surface-variant)}
+.npsbox svg{width:100%;height:120px;margin-top:6px}
+.npsbox path{fill:none;stroke:var(--md-error);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.slide.on .npsbox path{stroke-dasharray:400;animation:d-draw 2.6s var(--md-ease) .5s both}
+@keyframes d-draw{from{stroke-dashoffset:400}}
+.npsbox .nps{font:400 30px/1 var(--sans);color:var(--md-error);margin-top:auto}
+.npsbox .nps small{display:block;font-size:13px;line-height:16px;color:var(--md-on-surface-variant);margin-top:4px}
+
+/* Zalora 3: complaints into my head */
+.head{position:relative;height:250px;margin-top:4px}
+.head img{position:absolute;left:50%;top:50%;width:112px;height:112px;border-radius:50%;object-fit:cover;transform:translate(-50%,-50%);box-shadow:0 0 0 5px var(--md-primary-container)}
+.slide.on .head img{animation:d-think 3.4s var(--md-ease) .2s both}
+@keyframes d-think{0%,60%{box-shadow:0 0 0 5px var(--md-primary-container)}75%{box-shadow:0 0 0 14px var(--md-primary-container)}100%{box-shadow:0 0 0 5px var(--md-primary-container)}}
+.head em{position:absolute;left:50%;top:50%;font-style:normal;padding:5px 10px;border-radius:8px;background:var(--md-surface-container-lowest);color:var(--md-on-surface);font-size:12.5px;white-space:nowrap;box-shadow:var(--md-elev-1);opacity:0;transform:translate(-50%,-50%) scale(.2)}
+.slide.on .head em{animation:d-suck 1.5s var(--md-ease) var(--d) both}
+@keyframes d-suck{0%{opacity:0;transform:translate(calc(-50% + var(--fx)),calc(-50% + var(--fy))) scale(1)}20%{opacity:1;transform:translate(calc(-50% + var(--fx)),calc(-50% + var(--fy))) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}}
+.head .tally{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:500 14px/20px var(--sans);color:var(--md-on-surface-variant);white-space:nowrap}
+.head .tally b{font:400 22px/1 var(--sans);color:var(--md-on-surface)}
+
+/* Zalora 4: three pain points come out */
+.out{position:relative;margin-top:4px}
+.out .mini{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;margin:0 auto;box-shadow:0 0 0 4px var(--md-primary-container)}
+.clusters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.cl{border-radius:12px;background:var(--md-secondary-container);color:var(--md-on-secondary-container);padding:12px 14px}
+.cl b{display:block;font:500 16px/22px var(--sans);margin-bottom:6px}
+.cl span{display:inline-block;margin:0 4px 4px 0;padding:3px 8px;border-radius:6px;background:var(--md-surface-container-lowest);color:var(--md-on-surface-variant);font-size:12px;line-height:16px}
+.slide.on .cl{animation:d-burst .9s var(--md-ease) var(--d) both}
+@keyframes d-burst{from{opacity:0;transform:translate(var(--fx),-70px) scale(.25)}}
+.after{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:12px;background:var(--md-primary-container);color:var(--md-on-primary-container);font:500 15px/20px var(--sans)}
+
+@media (max-width:720px){
+  .slide{min-height:340px}
+  .hb{grid-template-columns:1fr 64px;gap:4px 10px}.hb-name{grid-column:1/-1}
+  .dots-wrap{grid-template-columns:1fr}.pdots{grid-template-columns:repeat(10,1fr);max-width:none}.funnel{grid-template-columns:auto auto 1fr;align-items:baseline;gap:4px 10px}.funnel span{grid-column:1/-1}
+  .funnel .big,.funnel .small{font-size:24px}
+  .bub{--k:.62}.bub .c{font-size:15px}.bubbles{gap:12px}
+  .bub .s{max-width:96px}.camp em{max-width:110px;font-size:11.5px}
+  .zmap{height:230px;margin:6px 0 0}
+  .pin b{font-size:12px}
+  .z2{grid-template-columns:1fr}.pile{min-height:180px}.npsbox svg{height:80px}
+  .clusters{grid-template-columns:1fr;gap:8px}.cl{--fx:0px!important;padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){.deck-track{transition:none}.head em{display:none}}
+/* deck fixes: bottom-align bubbles, clearer Philippines pin, wider hero line */
+.bubbles{align-items:flex-start}
+.bub .c{margin-top:calc((90 - var(--r))*var(--k)*2px)}
+.pin.me i{background:var(--md-primary);box-shadow:0 0 0 4px var(--md-surface-container),0 0 0 7px var(--md-tertiary)}
+.pin.me.l b{right:30px}
+.pin.me b{color:var(--md-on-surface)}
+.pin.me b small{color:var(--md-tertiary);font-weight:500}
+.hero h1{max-width:20ch}
+@media (max-width:720px){.bub{--k:.46}.bubbles{gap:8px}.bub .n{font-size:13px}}
