@@ -212,7 +212,7 @@
    old tokens, then restyles components to M3 specs.
    ===================================================================== */
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --md-primary:#34694b;--md-on-primary:#e7ffec;--md-primary-container:#b6f0c9;--md-on-primary-container:#265c3e;--md-secondary:#4f6455;--md-on-secondary:#e7ffec;--md-secondary-container:#d1e8d6;--md-on-secondary-container:#425648;--md-tertiary:#556536;--md-on-tertiary:#f0ffce;--md-tertiary-container:#ebfec1;--md-on-tertiary-container:#536334;--md-error:#a83836;--md-surface:#f7faf4;--md-on-surface:#2c342e;--md-on-surface-variant:#58615a;--md-surface-container-lowest:#ffffff;--md-surface-container-low:#f0f5ee;--md-surface-container:#e9f0e8;--md-surface-container-high:#e3eae2;--md-surface-container-highest:#dbe5db;--md-outline:#747d75;--md-outline-variant:#abb4ab;--md-inverse-surface:#0b0f0c;--md-inverse-on-surface:#9a9e99;
   --md-shadow:0,0,0;
   --md-elev-1:0 1px 2px rgba(var(--md-shadow),.3),0 1px 3px 1px rgba(var(--md-shadow),.15);
@@ -225,9 +225,6 @@
   --sans:"Roboto Flex",Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --mono:"Roboto Flex",Roboto,system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{
-  --md-primary:#a5d1b2;--md-on-primary:#204831;--md-primary-container:#335a43;--md-on-primary-container:#c1eece;--md-secondary:#b5ccba;--md-on-secondary:#314537;--md-secondary-container:#2c4033;--md-on-secondary-container:#aec5b3;--md-tertiary:#dff3b7;--md-on-tertiary:#556536;--md-tertiary-container:#3a4a1f;--md-on-tertiary-container:#dff3b7;--md-error:#fa746f;--md-surface:#0b0f0c;--md-on-surface:#dee8de;--md-on-surface-variant:#a4ada5;--md-surface-container-lowest:#000000;--md-surface-container-low:#0f1511;--md-surface-container:#151b16;--md-surface-container-high:#1a211c;--md-surface-container-highest:#1f2822;--md-outline:#6e7870;--md-outline-variant:#414a43;--md-inverse-surface:#f7faf4;--md-inverse-on-surface:#525652;
-}}
 
 /* type scale */
 body{font:400 16px/24px var(--sans);letter-spacing:.01em}
@@ -568,3 +565,33 @@ section{border-top-color:var(--md-outline-variant)}
 .zclaim.goal{background:var(--md-tertiary-container);color:var(--md-on-tertiary-container)}
 @media (max-width:720px){.offer{grid-template-columns:1fr}.oplus{justify-self:center}.cost{grid-template-columns:1fr}.ocard{padding:14px}}
 .stat b .ms,.nps .ms{font-size:1em;margin:0;vertical-align:-.12em;color:inherit}
+
+/* Zalora: the CEO hand-off */
+.ceo{display:flex;flex-direction:column;align-items:stretch;margin-top:2px}
+.boss{align-self:center;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:var(--md-inverse-surface);color:var(--md-inverse-on-surface)}
+.boss .ms{font-size:22px;margin:0;color:var(--md-surface)}
+.boss b{font:500 15px/20px var(--sans);color:var(--md-surface)}
+.boss span:not(.ms){font-size:13px;color:var(--md-surface-container-highest)}
+.fork{position:relative;height:16px;margin:12px 25% 0;border:2px solid var(--md-outline);border-bottom:0;border-radius:10px 10px 0 0}
+.fork::before{content:"";position:absolute;left:50%;top:-14px;width:2px;height:12px;background:var(--md-outline)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lane{display:flex;flex-direction:column;align-items:center;gap:0}
+.gauge{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:12px;background:var(--md-surface-container-high);color:var(--md-error)}
+.gauge b{font:400 24px/1 var(--sans)}
+.gauge .ms{font-size:28px;margin:0}
+.who-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:8px;background:var(--md-surface-container-highest);color:var(--md-on-surface);font:500 13px/18px var(--sans);text-align:center}
+.who-chip.team{margin-top:0;background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+.who-chip .ms{font-size:18px;margin:0;color:inherit}
+.vline{display:block;width:2px;height:14px;background:var(--md-outline);margin:4px 0}
+.lane .gauge+.vline{margin-top:8px}
+.handoff{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 12px 6px 6px;border-radius:24px;background:var(--md-primary-container);color:var(--md-on-primary-container);font-size:13px;line-height:18px}
+.handoff img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.handoff .ms{font-size:18px;margin:0;color:var(--md-primary)}
+.handoff b{font-weight:500}
+.then{align-self:flex-end;margin-top:12px;font:500 14px/20px var(--sans);color:var(--md-primary)}
+@media (max-width:720px){
+  .lanes{gap:8px}.gauge{padding:6px 10px}.gauge b{font-size:18px}.gauge .ms{font-size:22px}
+  .who-chip{font-size:11.5px;padding:5px 8px}.handoff{font-size:11.5px;border-radius:14px;padding:6px}
+  .boss span:not(.ms){font-size:11.5px}.then{align-self:center}
+}
+.boss{background:var(--md-primary);color:var(--md-on-primary)}.boss .ms,.boss b{color:var(--md-on-primary)}.boss span:not(.ms){color:var(--md-primary-container)}
