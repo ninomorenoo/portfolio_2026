@@ -595,3 +595,19 @@ section{border-top-color:var(--md-outline-variant)}
   .boss span:not(.ms){font-size:11.5px}.then{align-self:center}
 }
 .boss{background:var(--md-primary);color:var(--md-on-primary)}.boss .ms,.boss b{color:var(--md-on-primary)}.boss span:not(.ms){color:var(--md-primary-container)}
+/* GCash slides 1-2: fill the slide on desktop (bigger visuals, vertically centred) */
+@media (min-width:721px){
+  .hbars{margin-top:auto;gap:28px}
+  .hb{grid-template-columns:230px 1fr 100px}
+  .hb-name{font-size:16px;line-height:22px}
+  .hb-track{height:34px;border-radius:17px}.hb-fill{border-radius:17px}
+  .hb b{font-size:32px}
+  .badge1{margin-top:30px;padding:14px 22px;font-size:18px;line-height:24px}.badge1 .no1{font-size:40px}.badge1 small{font-size:14px}
+  .dots-wrap{margin-top:auto;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+  .pdots{grid-template-columns:repeat(10,1fr);width:330px;max-width:none;gap:8px}
+  .funnel{gap:8px}
+  .funnel .big,.funnel .small{font-size:52px;line-height:1.05}
+  .funnel .arrow{font-size:28px}
+  .funnel span{font-size:16px;line-height:22px}
+  .dots-key{font-size:14px;margin-top:16px}
+}
