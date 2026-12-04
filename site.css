@@ -611,3 +611,7 @@ section{border-top-color:var(--md-outline-variant)}
   .funnel span{font-size:16px;line-height:22px}
   .dots-key{font-size:14px;margin-top:16px}
 }
+/* GCash bubbles: equal columns so the group sits centred; slide 3 centred vertically */
+.bubbles{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;max-width:820px;width:100%;margin-left:auto;margin-right:auto}
+.slide>.bubbles:first-child{margin-top:auto}
+@media (min-width:721px){.slide>.bubbles:first-child .bub{--k:1.15}}
